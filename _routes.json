@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "include": ["/api/*", "/functions/*", "/worker/*", "/tools/*", "/desktop/*", "/wrangler.toml"],
+  "exclude": []
+}

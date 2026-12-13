@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0f">
+<meta name="robots" content="noindex, nofollow">
+<title>Snake</title>
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --bg: #0b0b0f; --panel: #14141b; --panel-hi: #1b1b25; --line: #262633;
+    --text: #e7e7ee; --muted: #8a8a99;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+    min-height: 100vh; min-height: 100dvh; padding: 12px;
+    overscroll-behavior: none; -webkit-user-select: none; user-select: none;
+  }
+  header { width: min(100%, 560px); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .nav { display: flex; gap: 8px; }
+  .btn {
+    font: inherit; font-size: 14px; font-weight: 600; color: var(--text); text-decoration: none;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    padding: 8px 12px; cursor: pointer;
+  }
+  .btn:hover, .btn:focus-visible { background: var(--panel-hi); border-color: #3a3a4a; outline: none; }
+  .scores { display: flex; gap: 8px; }
+  .score { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 5px 12px; text-align: center; min-width: 70px; }
+  .score span { display: block; font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .score b { display: block; font-size: 18px; font-variant-numeric: tabular-nums; }
+  .stage {
+    width: min(100%, 560px, calc(100vh - 150px));
+    width: min(100%, 560px, calc(100dvh - 150px));
+    aspect-ratio: 1 / 1;
+  }
+  canvas { display: block; width: 100%; height: 100%; border-radius: 14px; border: 1px solid var(--line); background: #101016; }
+  .hint { color: var(--muted); font-size: 13px; text-align: center; margin: 0; }
+</style>
+</head>
+<body>
+<header>
+  <nav class="nav">
+    <a class="btn" href="../../hub.html">&larr; Back</a>
+    <a class="btn" href="../../index.html" id="lock">Lock</a>
+  </nav>
+  <div class="scores">
+    <div class="score"><span>Score</span><b id="score">0</b></div>
+    <div class="score"><span>Best</span><b id="best">0</b></div>
+  </div>
+</header>
+
+<div class="stage"><canvas id="board" aria-label="Snake game board"></canvas></div>
+<p class="hint">Arrows / WASD or swipe to move &middot; Space or tap to pause / restart &middot; Esc to lock</p>
+
+<script src="../../js/core.js"></script>
+<script src="../common.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var N = 20;                 // grid is N x N
+  var BASE_MS = 130;          // starting time per step
+  var MIN_MS = 60;            // fastest time per step
+  var BEST_KEY = 'tvws.snake.best';
+
+  var canvas = document.getElementById('board');
+  var ctx = canvas.getContext('2d');
+  var scoreEl = document.getElementById('score');
+  var bestEl = document.getElementById('best');
+
+  var best = TVWS.getBest(BEST_KEY);
+  var snake, dir, queue, food, score, stepMs, acc, state, won, flashUntil;
+  // state: 'ready' | 'run' | 'pause' | 'over'
+
+  function reset() {
+    var m = N >> 1;
+    snake = [{ x: m, y: m }, { x: m - 1, y: m }, { x: m - 2, y: m }];
+    dir = { x: 1, y: 0 };
+    queue = [];
+    score = 0;
+    stepMs = BASE_MS;
+    acc = 0;
+    won = false;
+    flashUntil = 0;
+    placeFood();
+    state = 'ready';
+    updateHud();
+  }
+
+  function placeFood() {
+    var taken = {};
+    for (var i = 0; i < snake.length; i++) taken[snake[i].x + ',' + snake[i].y] = true;
+    var free = [];
+    for (var y = 0; y < N; y++) for (var x = 0; x < N; x++) if (!taken[x + ',' + y]) free.push({ x: x, y: y });
+    food = free.length ? free[(Math.random() * free.length) | 0] : null;
+  }
+
+  function updateHud() {
+    scoreEl.textContent = score;
+    bestEl.textContent = best;
+  }
+
+  function turn(dx, dy) {
+    if (state === 'over') return;
+    if (state === 'ready') TVWS.sfx('start');
+    if (state === 'ready' || state === 'pause') state = 'run';
+    var last = queue.length ? queue[queue.length - 1] : dir;
+    if ((dx === -last.x && dy === -last.y) || (dx === last.x && dy === last.y)) return;
+    if (queue.length < 3) queue.push({ x: dx, y: dy });
+  }
+
+  function primary() {
+    if (state === 'ready') TVWS.sfx('start');
+    if (state === 'ready' || state === 'pause') state = 'run';
+    else if (state === 'run') state = 'pause';
+    else if (state === 'over') { reset(); state = 'run'; TVWS.sfx('start'); }
+  }
+
+  function die() {
+    state = 'over';
+    TVWS.sfx('die');
+    flashUntil = performance.now() + 250;
+  }
+
+  function step() {
+    if (queue.length) dir = queue.shift();
+    var head = snake[0];
+    var nx = head.x + dir.x, ny = head.y + dir.y;
+    if (nx < 0 || ny < 0 || nx >= N || ny >= N) return die();
+
+    var eating = food && nx === food.x && ny === food.y;
+    // The tail moves away this step unless we eat, so its cell is safe.
+    var checkLen = eating ? snake.length : snake.length - 1;
+    for (var i = 0; i < checkLen; i++) {
+      if (snake[i].x === nx && snake[i].y === ny) return die();
+    }
+
+    snake.unshift({ x: nx, y: ny });
+    if (eating) {
+      score++;
+      stepMs = Math.max(MIN_MS, BASE_MS - score * 2.5);
+      best = TVWS.submitBest(BEST_KEY, score);
+      placeFood();
+      updateHud();
+      TVWS.sfx('eat');
+      if (!food) { won = true; state = 'over'; TVWS.sfx('win'); }
+    } else {
+      snake.pop();
+    }
+  }
+
+  // ---- Rendering ----
+  function draw(now) {
+    var W = canvas.width, H = canvas.height;
+    var c = W / N;
+
+    ctx.fillStyle = '#101016';
+    ctx.fillRect(0, 0, W, H);
+
+    // subtle checkerboard
+    ctx.fillStyle = '#13131b';
+    for (var y = 0; y < N; y++) for (var x = (y & 1); x < N; x += 2) ctx.fillRect(x * c, y * c, c, c);
+
+    // food
+    if (food) {
+      var pulse = 0.36 + Math.sin(now / 180) * 0.04;
+      ctx.fillStyle = '#ff5d73';
+      ctx.shadowColor = '#ff5d73';
+      ctx.shadowBlur = c * 0.6;
+      ctx.beginPath();
+      ctx.arc((food.x + 0.5) * c, (food.y + 0.5) * c, c * pulse, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+    }
+
+    // snake (head brightest)
+    var pad = c * 0.08;
+    for (var i = snake.length - 1; i >= 0; i--) {
+      var s = snake[i];
+      var t = snake.length > 1 ? i / (snake.length - 1) : 0;
+      var g = Math.round(242 - t * 70), r = Math.round(124 - t * 60), b = Math.round(154 - t * 60);
+      ctx.fillStyle = 'rgb(' + r + ',' + g + ',' + b + ')';
+      TVWS.roundRect(ctx, s.x * c + pad, s.y * c + pad, c - pad * 2, c - pad * 2, c * 0.22);
+      ctx.fill();
+    }
+
+    // eyes
+    var h = snake[0];
+    ctx.fillStyle = '#0b0b0f';
+    var ex = (h.x + 0.5) * c, ey = (h.y + 0.5) * c;
+    var ox = dir.y !== 0 ? c * 0.18 : 0, oy = dir.x !== 0 ? c * 0.18 : 0;
+    var fx = dir.x * c * 0.12, fy = dir.y * c * 0.12;
+    ctx.beginPath(); ctx.arc(ex + ox + fx, ey + oy + fy, c * 0.07, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(ex - ox + fx, ey - oy + fy, c * 0.07, 0, Math.PI * 2); ctx.fill();
+
+    if (now < flashUntil) {
+      ctx.fillStyle = 'rgba(255, 93, 115, 0.25)';
+      ctx.fillRect(0, 0, W, H);
+    }
+
+    if (state !== 'run') {
+      var title = state === 'ready' ? 'Snake' : state === 'pause' ? 'Paused' : (won ? 'You filled the board!' : 'Game over');
+      var sub = state === 'over' ? 'Score ' + score + ' · Space / tap to play again' : 'Space / tap or an arrow key to ' + (state === 'pause' ? 'resume' : 'start');
+      ctx.fillStyle = 'rgba(11, 11, 15, 0.72)';
+      ctx.fillRect(0, 0, W, H);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#e7e7ee';
+      ctx.font = '700 ' + Math.round(W * 0.075) + 'px system-ui, -apple-system, "Segoe UI", sans-serif';
+      ctx.fillText(title, W / 2, H / 2 - W * 0.04);
+      ctx.fillStyle = '#8a8a99';
+      ctx.font = '500 ' + Math.round(W * 0.032) + 'px system-ui, -apple-system, "Segoe UI", sans-serif';
+      ctx.fillText(sub, W / 2, H / 2 + W * 0.05);
+    }
+  }
+
+  // ---- Loop ----
+  var last = performance.now();
+  function frame(now) {
+    var dt = Math.min(now - last, 250);
+    last = now;
+    if (state === 'run') {
+      acc += dt;
+      while (acc >= stepMs && state === 'run') { acc -= stepMs; step(); }
+    } else {
+      acc = 0;
+    }
+    draw(now);
+    requestAnimationFrame(frame);
+  }
+
+  // ---- Input ----
+  var KEYS = {
+    arrowup: [0, -1], w: [0, -1],
+    arrowdown: [0, 1], s: [0, 1],
+    arrowleft: [-1, 0], a: [-1, 0],
+    arrowright: [1, 0], d: [1, 0]
+  };
+  var SWIPES = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
+
+  window.addEventListener('keydown', function (e) {
+    var k = TVWS.keyName(e);
+    if (!k) return;
+    if (KEYS[k]) {
+      e.preventDefault();
+      turn(KEYS[k][0], KEYS[k][1]);
+    } else if ((k === ' ' || k === 'enter') && !e.repeat) {
+      e.preventDefault();
+      primary();
+    } else if (k === 'p' && !e.repeat) {
+      if (state === 'run') state = 'pause'; else if (state === 'pause') state = 'run';
+    }
+  });
+  TVWS.onSwipe(canvas, {
+    threshold: 20,
+    onSwipe: function (d) { turn(SWIPES[d][0], SWIPES[d][1]); },
+    onTap: primary
+  });
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden && state === 'run') state = 'pause';
+  });
+
+  TVWS.setupNav({ lock: document.getElementById('lock') });
+
+  window.addEventListener('resize', function () { TVWS.fitCanvas(canvas); });
+  TVWS.fitCanvas(canvas);
+  reset();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

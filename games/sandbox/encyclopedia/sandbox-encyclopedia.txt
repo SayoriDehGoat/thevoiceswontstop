@@ -1,0 +1,3212 @@
+================================================================================
+EXPERIMENTAL ENCYCLOPEDIA
+The complete guide: how to play, mechanics, enemies, bosses, NPCs, items, loot
+================================================================================
+
+CONTENTS
+--------
+  1. What Experimental is
+  2. How to play
+  3. Order of events
+  4. Core mechanics
+  5. Day, night and spawning
+  6. The world and its structures
+  7. Enemies
+  8. Bosses
+  9. NPCs and shops
+ 10. Workshop and addons
+ 11. Pet Companions and trials
+ 12. Achievements
+ 13. Items
+ 14. All recipes
+ 15. Loot tables
+ 16. Difficulty and cheats
+ 17. Multiplayer
+ 18. Tips and questions
+
+
+================================================================================
+1. WHAT EXPERIMENTAL IS
+================================================================================
+
+Experimental (called Sandbox until this version) is a side-view digging,
+building and fighting game. You start in the middle of a generated world with
+your bare hands and 10 torches. You cut wood, dig for ore, build somewhere safe,
+and work up to two bosses, a dungeon, the places hidden above and below the
+ground and, if you like, the Moon.
+
+There is no story and no final screen. The two bosses, the Dungeon Chest and the
+best gear are the natural goals. After them come the trials, four Pet Companions
+and 39 achievements, which belong to you and not to one world.
+
+
+THE SHORT VERSION
+-----------------
+
+  * You are what you hold. The selected hotbar slot decides whether you mine,
+    swing, shoot or place.
+  * You lose nothing when you die, unless the world is Hardcore.
+  * A full day lasts 10 real minutes. Nights are more dangerous on the surface.
+  * Wood and stone come first, then iron. Almost everything worth having needs
+    iron.
+  * You wear one set of armor and one accessory at a time.
+  * Monsters never appear in front of walls you built, and none of them can open
+    a door.
+
+
+AT A GLANCE
+-----------
+
+  Players       1, or up to 4 with a room code
+
+  Needs         A keyboard and mouse
+
+  Worlds        Up to 30 per browser, each with its own character
+
+  Addons        4, unlocked with coins in the Workshop
+
+  Items         96 items, 58 recipes
+
+  Monsters      7 kinds, 2 more on the Moon, 2 world bosses and 4 trial bosses.
+                The Bestiary keeps track
+
+  Pets          4, shared by all your worlds. Unlocked for 500 coins, see Pet
+                Companions
+
+  Achievements  39, shared by all your worlds
+
+  Music         16 themes, which you can play on a Jukebox
+
+  Merchants     2
+
+  First night   About 4 minutes 45 seconds after you start
+
+
+================================================================================
+2. HOW TO PLAY
+================================================================================
+
+MAKING A WORLD
+--------------
+
+On the title screen choose Create New World. Pick a name, an optional seed, a
+size and a difficulty.
+
+  * Seed: the same seed and size always give the same terrain and structures.
+    Words work as well as numbers. Leave it blank for a random one. The pause
+    menu shows the seed of the current world.
+  * Cheats can only be switched on here. They cannot be added to a world later.
+  * Friendly Fire only matters in multiplayer, and the host can change it at any
+    time.
+  * Disable Pets makes a world where nobody can use pets, the 10 Tails included.
+    In multiplayer that goes for guests too. Locked in when you create the
+    world.
+  * Addons: the form shows which Workshop addons the world will have. They are
+    locked in for good when you create it.
+  * World preset: Copy Preset puts the size, the seed and any custom settings
+    into one line of text. Paste Preset fills the form from a line a friend sent
+    you. See World presets.
+  * With Features+ on, Custom World opens sliders for ore, chests, trees, hills
+    and day length. See Custom World Creation.
+  * A new world never replaces an old one. Every world has its own character and
+    starts from nothing. See Several worlds.
+
+  Size    Tiles       Shallow        Cave chests  Iron chests     Good for
+                      chests
+  ------  ----------  -------------  -----------  --------------  --------------
+  Tiny    400 x 200   2              3            3, plus 2 in    An evening.
+                                                  the dungeon     Needs
+                                                                  Features+
+
+  Small   600 x 240   2              3            3, plus 2 in    A quick run;
+                                                  the dungeon     everything is
+                                                                  close
+
+  Medium  1000 x 320  3              5            5, plus 2       The default
+
+  Large   1600 x 400  5              7            7, plus 2       Long worlds
+                                                                  and groups
+
+  Huge    2400 x 500  8              11           11, plus 2      Months of
+                                                                  digging. Needs
+                                                                  Features+
+
+Chest numbers are the most the game tries to place. They are low on purpose: a
+chest is a real find. Spider dens, the Wizard Tower and some clouds have one
+each on top of these, and mineshafts have one per level.
+
+  Size    Spider dens  Mineshafts  Clouds
+  ------  -----------  ----------  ------
+  Tiny    2            1           6
+  Small   2            1           8
+  Medium  4            2           13
+  Large   6            3           21
+  Huge    9            5           32
+
+
+CONTROLS
+--------
+
+These are the standard keys. All of them except 1 to 9, Esc and the mouse can be
+changed under Settings, Controls. See Changing the keys.
+
+  Key                    What it does
+  ---------------------  -------------------------------------------------------
+  A D or Left Right      Walk. You step up single blocks by yourself.
+
+  Space, W or Up         Jump. Hold it to jump higher. In water: swim up
+
+  S or Down              Drop through a platform, or dive
+
+  Left click (hold)      Use the selected item: mine, swing, shoot, punch,
+                         throw, cast a spell or cast a Fishing Rod
+
+  Right click            Place a block, drink a potion, eat a fish, open a
+                         crate, fill or empty a bucket, open the Summoning
+                         Scroll, or use the door, chest, bed, Piggy Bank,
+                         Jukebox, rocket or merchant under the cursor
+
+  1 to 9, mouse wheel    Choose a hotbar slot
+
+  E or Tab               Crafting, inventory, and the Armor and Accessory Slots
+
+  F                      Use the nearest door, chest, bed, Piggy Bank, Jukebox
+                         or rocket, or talk to a merchant
+
+  H                      Quick heal: a Healing Potion, or your best fish if you
+                         have none
+
+  T                      Drink a Teleport Potion
+
+  Q                      Fire the Grappling Hook at the cursor
+
+  G                      The 10 Tails Summoning Jutsu, with that pet equipped.
+                         The button in the bottom right corner does the same
+
+  R                      Change into and out of Ten-Tails Jinchuriki Mode, once
+                         you have it. In that form, hold C to block
+
+  V                      The Ten-Tails Ultimate, in that form with all six orbs
+
+  Space, Esc or a click  Skip a cutscene in a trial
+
+  Left Shift             Dash, in worlds made with The Shinobi Way
+
+  O                      Settings (also the gear in the bottom right corner)
+
+  [ and ], or - and =    Zoom out and in
+
+  M                      Map: small, full size, or off
+
+  N                      Mute or unmute all sound and music
+
+  F3                     Show FPS and your coordinates
+
+  Esc                    Close the open panel, or pause
+
+  F2 or ~                Cheat panel, in cheat worlds only
+
+H, T and Q work as long as the item is in your inventory. It does not need to be
+in the hotbar.
+
+
+CONTROLLER
+----------
+
+Plug in or pair an Xbox, PlayStation or similar controller and press any button.
+Hints change to its buttons, and change back when you touch the mouse or
+keyboard.
+
+  Xbox                 PlayStation          What it does
+  -------------------  -------------------  ------------------------------------
+  Left stick or D-pad  Left stick or D-pad  Walk, swim and steer in flight
+
+  Right stick          Right stick          Aim. Push it further to aim further
+                                            away. Let go and you aim where you
+                                            walk
+
+  RT                   R2                   Use the selected item, like left
+                                            click
+
+  LT                   L2                   Place, open or drink, like right
+                                            click. In Ten-Tails Jinchuriki Mode:
+                                            block, unless you hold something to
+                                            place
+
+  A                    Cross                Jump or rise. In menus: choose
+
+  B                    Circle               Dash in The Shinobi Way worlds,
+                                            otherwise the Grappling Hook. In
+                                            menus: back
+
+  X                    Square               Use the nearest door, chest, bed or
+                                            merchant. In a chest: move one
+
+  Y                    Triangle             Crafting and items
+
+  LB RB                L1 R1                Hotbar slot. In menus: switch tabs
+
+  L3                   L3                   Ten-Tails Jinchuriki Mode (press the
+                                            left stick)
+
+  R3                   R3                   Ten-Tails Ultimate (press the right
+                                            stick)
+
+  View                 Create               Map. Hold it and press A to heal, B
+                                            for the hook, X for the 10 Tails
+                                            Jutsu, Y for a Teleport Potion, or
+                                            LB RB to zoom
+
+  Menu                 Options              Pause
+
+Aim assist pulls your aim to an enemy near the line you point along, if nothing
+solid is in the way. Switch it off, change the stick deadzone or choose the
+button pictures under Settings, Controller. Choosing a text box opens an
+on-screen keyboard. If the controller disconnects, the game pauses.
+
+
+CHANGING THE KEYS
+-----------------
+
+  * Open Settings and then Controls, or press Controls in the pause menu.
+  * Click an action and press the new key. Each action can have up to three. A
+    key that was in use moves over to the new action, so one key never does two
+    things.
+  * Backspace clears an action, and Esc leaves it as it was.
+  * Reset all keys to standard brings back the table above.
+  * Hints on the screen show your own keys. They are remembered in this browser,
+    for every world.
+
+
+YOUR FIRST TEN MINUTES
+----------------------
+
+  1. Punch a tree. Hold left click on the lowest log and the whole tree falls.
+     Aim for about 35 wood.
+  2. Press E and craft a Workbench (10 wood). Place it with right click. Tools,
+     weapons, armor and furniture only unlock while you stand near it.
+  3. Craft a Wood Pickaxe (8 wood). Bare hands cannot break stone or ore.
+  4. Dig 22 stone and make a Stone Pickaxe (3 wood, 12 stone) and a Stone Sword
+     (2 wood, 10 stone). Iron ore needs the stone pickaxe.
+  5. Pick up coal on the way. One wood and one coal make 6 torches. Hold a torch
+     and it lights the way as you walk.
+  6. Build a shelter before 7 PM. See Building a shelter below.
+  7. Spend the first night digging down from inside your house, looking for
+     iron.
+
+
+BUILDING A SHELTER
+------------------
+
+  1. Make a closed box of solid blocks. Wood, dirt or stone all work. Platforms
+     are not solid.
+  2. Leave a gap two tiles high with solid ground under it, and put a Wooden
+     Door there.
+  3. Cover the inside with Wood Wall or Stone Wall. This is the step that stops
+     monsters appearing indoors.
+  4. Add a Torch so you can see, a Workbench and a Wooden Chest.
+  5. Once you have 9 Spiderwebs, make a Bed and use it. You then come back here
+     when you die.
+
+  Note: Torches do not stop monsters from appearing. Only walls you placed
+  yourself do. The dirt and stone backgrounds that come with the world do not
+  count.
+
+
+================================================================================
+3. ORDER OF EVENTS
+================================================================================
+
+This is the route the gear steers you along. Only one thing is locked: the Gear
+2 Rubber Fist cannot be made until a boss has been beaten. Skip ahead on the
+rest whenever you think you can survive it.
+
+  Stage              Do this             You need            What it opens up
+  -----------------  ------------------  ------------------  -------------------
+  1. Wood            Cut trees; craft a  25 wood             Stone and coal
+                     workbench, wood
+                     pickaxe and wood
+                     sword
+
+  2. Stone           Stone pickaxe and   22 stone, 5 wood,   Iron ore and safe
+                     sword, torches, a   plus the house      nights
+                     house with a door
+                     and walls
+
+  3. First caves     Open wooden chests  Torches, arrows or  Loot, coins and
+                     and dig 28 or more  shurikens           iron
+                     tiles down
+
+  4. Iron            Iron pickaxe,       42 iron, 10 wood    Dungeon Brick, and
+                     sword and armor                         6 defense
+
+  5. Getting around  Grappling Hook,     6 iron, 2 wood;     Fast climbing and a
+                     then Teleport       lenses for the      way home from
+                     Potions             potions             anywhere
+
+  6. Spider den      Clear a den, cut    A good sword,       A Bed, which moves
+                     its webs and open   torches, potions    your spawn point
+                     its chest
+
+  7. Night hunting   Kill Night Eyes     A bow, shurikens    Suspicious Eye and
+                     for lenses          or a good sword     Shadow Armor
+
+  8. Slime King      Craft a Slime       20 gel, 5 iron      Royal Gel, and the
+                     Crown and use it                        Gear 2 recipe
+                                                             unlocks
+
+  9. Dungeon         Follow the          Iron Armor,         Rasengan, bones,
+                     pause-menu hint to  potions, 2          Gear 2 materials
+                     the far side of     Teleport Potions
+                     the world
+
+  10. Best gear      Shadow Armor and    12 bones, 27 iron,  Enough strength for
+                     the Gear 2 Rubber   4 lenses, a Rubber  the last fight
+                     Fist                Fist, 4 gel, and
+                                         one boss beaten
+
+  11. Watcher Eye    Use a Suspicious    6 lenses, and 3     Optic Staff
+                     Eye just after      iron or 10 gel
+                     dark
+
+  12. Accessories    Cloud Boots, a      Clouds and rubber;  Double jumps,
+                     Pilot Helmet, and   a second Shadow     double speed or 50
+                     75 coins for the    Armor, lenses and   more mana
+                     Wizard Tower        Dungeon Brick
+
+  13. Trials         Heian-Era Sukuna,   Sukuna: nothing at  Three of the four
+                     Thragg, and         all. Thragg: both   pets
+                     Juubidara &         world bosses
+                     Juubito, from the   beaten. The duo:
+                     Pets menu           The Shinobi Way.
+                                         Gear is lent
+
+  14. The Moon       Build a rocket, in  30 iron, 8 rubber,  Moonstone, Moon
+                     a world made with   2 lenses, 10 coal,  Boots and the Lunar
+                     To the Moon and     and 5 coal a trip   Blade
+                     Back!
+
+  15. Afterwards     Expert, Hardcore,   Nothing             Whatever you like
+                     friends, or just
+                     building
+
+
+WHY THIS ORDER WORKS
+--------------------
+
+  * Iron first. The pickaxe, sword and armor alone take 42 iron, and the hook,
+    crown, kunai, fists and Shadow Armor all want more.
+  * Slime King before the dungeon if you want an easier time. He drops 12 to 22
+    iron and 3 to 5 potions, and you can fight him near home in daylight.
+  * Dungeon before the Watcher Eye. The Dungeon Chest always holds the Rasengan,
+    and the guards drop the bones Shadow Armor needs.
+  * Save your lenses. The Suspicious Eye takes 6, Shadow Armor 4 and each
+    Teleport Potion 1, so you will want more than 10. A Pilot Helmet takes 6
+    more: 2, and 4 for the Shadow Armor that goes into it.
+  * Clouds whenever you like. Platforms or a hook get you up there. Cloud Boots
+    cost 6 rubber and 20 cloud blocks, and make everything after them easier.
+
+
+EVENTS THAT HAPPEN BY THEMSELVES
+--------------------------------
+
+  Event                                   When
+  --------------------------------------  --------------------------------------
+  Traveling Merchant arrives              Between 8 AM and 3 PM while you are on
+                                          the surface, at most once a day
+
+  The merchant opens at the Wizard Tower  On about 1 day in 4, from day 2. A
+                                          message tells you in the morning
+
+  Miner Skeleton appears                  While you are more than 40 tiles below
+                                          the surface, at most once every 5
+                                          minutes
+
+  Night monsters                          From about 7 PM to 5:20 AM on the
+                                          surface
+
+  Red Slimes                              From the second night on
+
+  Blood Moon                              About 1 night in 6, from the third
+                                          night on. The sky turns red and
+                                          monsters come thicker on the surface,
+                                          until morning
+
+  Slime King turns up uninvited           From your 10th surface kill in one
+                                          night, every kill has a 15% chance
+                                          (25% on Expert) to bring him. Once a
+                                          night at most.
+
+  Dungeon guards return                   2 minutes after they die, once you
+                                          have moved away from their post. Den
+                                          spiders do the same
+
+  Saplings grow                           Between 2 and a half and 4 and a half
+                                          minutes after planting
+
+
+================================================================================
+4. CORE MECHANICS
+================================================================================
+
+HEALTH, HEALING AND DEATH
+-------------------------
+
+  * You have 100 health. Only Monika's Ribbon raises that number; armor is how
+    you get tougher.
+  * After 5 seconds without being hurt you heal 3 health a second.
+  * A Healing Potion gives 50 health at once, then has a 20 second cooldown.
+    Fish heal less, but are ready again sooner: see Fishing.
+  * After each hit nothing can hurt you for 0.8 seconds, and you are knocked
+    back.
+  * There is no fall damage and no hunger. Under water your air lasts 20
+    seconds; after that you lose 9 health a second until you come up. See Water.
+  * Landing on a Cloud Block from high up gives a soft bounce.
+  * When you die you come back at your bed, or at the world spawn if you have
+    none, after 2.5 seconds with full health and everything you were carrying.
+  * Dying during a boss fight ends it if no other player is alive. If you used a
+    summoning item, you get it back.
+  * In Hardcore, dying deletes the world. Yuri's Pen can save you from that
+    once.
+
+
+ARMOR AND DEFENSE
+-----------------
+
+Each point of defense takes one point off every hit, down to a minimum of 1.
+Against a Green Slime (8 damage), Iron Armor leaves 2 and Shadow Armor leaves 1.
+Armor only counts while it is in the Armor Slot: press E and click the set to
+wear it. You can swap at any moment.
+
+
+THE ACCESSORY SLOT
+------------------
+
+Below the armor in the E panel is one Accessory Slot. Click an accessory to wear
+it, click another to swap, or click the slot to take it off. Only the one you
+are wearing works; the rest just sit in your inventory.
+
+  Accessory           What it does                  How to get it
+  ------------------  ----------------------------  ----------------------------
+  Moon Boots          Jumps 1.6 times as high, and  Craft them, in Moon worlds
+                      you fall slowly
+
+  Pilot Helmet        2 times running speed         Craft it from a Shadow Armor
+
+  Cloud Boots         Double jump, and jumps 1.2    Craft them, or open cloud
+                      times as high                 chests
+
+  Yuri's Pen          Saves you from death once,    Dungeon and spider den
+                      then Frenzy                   chests
+
+  Amulet of Sparking  50 more mana                  The merchant at the Wizard
+                                                    Tower
+
+  Monika's Ribbon     50 more health and 50 more    Craft it, in DDLC+ worlds
+                      mana
+
+They add to your armor. A Pilot Helmet over Shadow Armor runs at 2.3 times
+normal speed.
+
+
+FRENZY
+------
+
+When a hit would kill you while you wear Yuri's Pen, you stay where you are with
+50 health and go into a Frenzy: 1.5 times speed and 1.5 times damage for 6
+seconds. The pen then needs 5 minutes to recover, shown as a countdown in the
+corner. Dying in that time is a normal death, and gives you a ready pen when you
+come back.
+
+
+BEDS AND YOUR SPAWN POINT
+-------------------------
+
+  * A Bed needs two free tiles side by side with solid ground under both, and
+    room for you to stand.
+  * Right click it or press F to make it your spawn point. Dying and Teleport
+    Potions then bring you there.
+  * Each player has their own, and any number of players can use the same bed.
+  * If the bed is broken or walled in, you go back to the world spawn.
+  * Beds show on the map. Yours has a gold frame.
+
+
+MOVING
+------
+
+  * You run about 8.4 tiles a second and can jump onto a wall 4 tiles high. In
+    Shadow Armor that becomes 9.7 tiles a second and 5 tiles.
+  * Jumps are forgiving: you can still jump a moment after walking off an edge,
+    and a jump pressed just before landing still counts.
+  * You pass up through platforms, workbenches and chests, and can stand on top
+    of them.
+  * Spiderwebs slow you to a crawl. Cut them with a sword or jump your way out.
+  * The Grappling Hook reaches 20 tiles and pulls you in. Press jump to let go
+    with a hop; otherwise you hang there.
+
+
+EQUIPMENT IS MANUAL
+-------------------
+
+  * Pickaxes mine, and hit weakly.
+  * Swords and the Kunai only fight. The only blocks they break are spiderwebs,
+    which they cut at once.
+  * Anything else, or an empty slot, means bare hands for mining and hitting,
+    unless the item has its own action, like the bow.
+  * New items go into an empty hotbar slot if there is one. If the hotbar is
+    full, press E, select a slot, and click the item.
+  * In the E panel, Shift+click a hotbar slot to empty it. The item stays in
+    your inventory.
+  * The inventory has no size limit, and stacks can be any size.
+
+
+MINING
+------
+
+You can reach 6.5 tiles. Each block needs a minimum pickaxe, and a better one
+also digs faster. The times are seconds per block; "no" means it cannot be
+broken with that tool.
+
+  Block           Hands  Wood  Stone  Iron  Bone
+  --------------  -----  ----  -----  ----  ----
+  Dirt and grass  0.70   0.35  0.23   0.16  0.11
+  Sand            0.60   0.30  0.20   0.14  0.09
+  Tree (whole)    1.20   0.60  0.40   0.27  0.19
+  Wood planks     1.00   0.50  0.33   0.23  0.16
+  Stone           no     0.90  0.60   0.41  0.28
+  Coal            no     1.10  0.73   0.50  0.34
+  Iron Ore        no     no    0.93   0.64  0.44
+  Moonstone       no     no    1.00   0.68  0.47
+  Spiderweb       0.50   0.25  0.17   0.11  0.08
+  Cloud Block     0.40   0.20  0.13   0.09  0.06
+  Red Brick       1.60   0.80  0.53   0.36  0.25
+  Tower Brick     no     1.20  0.80   0.55  0.37
+  Dungeon Brick   no     no    no     1.09  0.75
+
+  * Breaking something you placed gives it back, so building mistakes cost
+    nothing.
+  * On Expert, coal and iron have a 35% chance to drop double.
+  * Bombs ignore pickaxe strength. They break iron ore and hand you the pieces
+    whatever you are holding.
+  * A chest with something in it cannot be broken, and neither can the block
+    under any chest.
+  * Hold a wall item and left click to take a background wall down.
+  * Felled trees do not come back by themselves, but most drop a Sapling you can
+    plant. Grass does not spread.
+
+
+BUILDING
+--------
+
+  * New blocks must touch another block or a background wall. The outline at the
+    cursor shows whether the spot works.
+  * Torches and trophies need a wall behind them, or a solid block beside or
+    below them. They cannot hang from a ceiling.
+  * Workbenches and chests need solid ground or a platform below. Doors need
+    solid ground and two free tiles.
+  * If the support goes, the item drops straight into your inventory. A chest
+    that loses its floor to a bomb gives you its contents too.
+
+
+GROWING TREES
+-------------
+
+  * Cutting a whole tree has a 60% chance to give a Sapling, and now and then
+    two.
+  * Plant it on dirt or grass with an empty tile above. Right click to place it,
+    like any block.
+  * It becomes a full tree in 2 and a half to 4 and a half minutes, while the
+    world is running. It needs at least 6 free tiles above the ground; until it
+    has them, it waits.
+  * Pulling a sapling up gives it back.
+
+
+THE MAP
+-------
+
+  * A small map sits in the top right corner. M switches between small, full
+    size and off, and your choice is remembered.
+  * It starts empty and fills in with whatever you have seen lit up on your
+    screen. Dark caves stay blank until you bring a light.
+  * You are the blinking dot. Other players are light blue dots, and beds are
+    small red beds.
+  * Your own bed and other players stay on the edge of the small map when they
+    are too far away to fit, so you can tell which way to go.
+  * What you have explored is saved with the world. A guest's map is kept in
+    their own browser, for the last world they joined.
+
+
+WATER
+-----
+
+  * Lakes lie in the valleys, with sand on the bottom, and pools fill the low
+    ends of caves. Water is made of whole blocks and flows: it falls, runs over
+    edges and levels out. Dig under a lake and it drains into your tunnel. None
+    of it is lost on the way.
+  * In water you move at about 60% speed and sink slowly. Hold Space to swim up
+    and S to dive. Jumping at the edge gets you out.
+  * A bar shows your air: 20 seconds. Empty, it costs 9 health a second. It
+    refills as soon as your head is out. A Space Suit never runs out.
+  * You can build straight into water. Blocks take its place.
+  * A Bucket picks up one block of water and a Water Bucket pours it out again,
+    so you can dig your own pond.
+  * In multiplayer the host moves the water and everybody sees the same. There
+    is no lava.
+
+
+FISHING
+-------
+
+  1. Make a Fishing Rod from 8 wood and 1 Cloth at a workbench, and select it.
+  2. Click on water. The float flies out and settles. The water needs at least
+     14 connected blocks, or the game tells you it is too small.
+  3. Wait. Small twitches are only nibbles.
+  4. When the float is pulled under, with a splash and a yellow !, click again
+     within about a second. Too late and it gets away, but the line stays out.
+
+  Catch         By day  At night  Underground  Good for
+  ------------  ------  --------  -----------  ---------------------------------
+  Bass          38%     19%       None         12 health
+
+  Trout         26%     26%       25%          18 health
+
+  Glow Eel      8%      27%       44%          20 health and 50 mana
+
+  Wooden Crate  11%     11%       11%          8 to 20 coins and two supplies
+
+  Old Boot      10%     10%       10%          Two make a Rubber
+
+  Iron Crate    4%      4%        7%           25 to 60 coins and three better
+                                               things
+
+  Golden Carp   3%      3%        3%           35 to 70 coins
+
+Right click a fish to eat it, or a crate or Golden Carp to open it. One Bass or
+Trout and one coal make a Cooked Fish, anywhere, which heals 40. Healing Potions
+and fish share one wait, which is 8 to 12 seconds after a fish and 20 after a
+potion.
+
+
+LIGHT
+-----
+
+A torch lights about 10 tiles of open space and a Lantern slightly more. Holding
+a torch lights the area around you almost as well as placing one, without using
+it up, and other players see by it too. Solid blocks soak light up much faster
+than air. Light only helps you see: it has no effect on which monsters appear.
+
+
+MANA
+----
+
+You have 40 mana, or 90 with the Amulet of Sparking or Monika's Ribbon. It
+refills at 14 a second, starting a little under a second after your last spell.
+The bar appears once you own the amulet or something that uses mana: the Wand of
+Sparking (5 a shot), the Optic Staff (5) or the Rasengan (20). In worlds made
+with The Shinobi Way it is always there, because each dash costs 5.
+
+
+COINS
+-----
+
+Most monsters drop a Coin or more, and every chest the world makes has some.
+Spend them at merchants, or put them in a Piggy Bank to unlock addons and the
+Pets menu. You cannot sell things.
+
+
+CRAFTING
+--------
+
+  * Some recipes work anywhere. The rest need a workbench within about 4 tiles
+    to either side and 3 tiles up or down.
+  * Ingredients come from your inventory only, so take materials out of chests
+    first.
+  * You can own one of each tool, weapon and armor set. The recipe says Owned
+    while you have it.
+  * The Gear 2 Rubber Fist says Beat a boss first until the Slime King or the
+    Watcher Eye has been beaten in that world. In multiplayer it counts for
+    everyone.
+  * Making the Gear 2 Rubber Fist uses up the Rubber Fist and keeps its hotbar
+    slot. A Pilot Helmet uses up a Shadow Armor, even the one you are wearing.
+
+
+SAVING
+------
+
+  * The world saves every 20 seconds, and when you pause, quit, close the tab or
+    beat a boss.
+  * Worlds are stored in this browser on this computer. Clearing site data
+    deletes it, and private windows usually forget it.
+  * Monsters and merchants are not saved.
+  * Worlds from older versions still load. The first time, they gain whatever
+    they were missing: clouds, spider dens, the Wizard Tower, mineshafts and
+    lakes, well away from you and anything you built. Chests that are already
+    there stay.
+  * Clicking away from the game pauses it. A multiplayer world keeps running
+    while the menu is open.
+
+
+SEVERAL WORLDS
+--------------
+
+  * Continue opens the world you played last. My Worlds lists all of them,
+    newest first, with size, difficulty and day.
+  * Next to each name is a tag with the addons that world was made with, such as
+    [DDLC+, Features+], or [Vanilla] for none.
+  * Each world keeps its own character: inventory, hotbar, armor, accessory,
+    spawn point and map. Nothing carries over, except the coins you put in a
+    Piggy Bank.
+  * From the list you can play, download or delete a world. Delete asks you to
+    click twice, and there is no undo.
+  * You can keep up to 30. The list shows how full the browser storage is: a
+    Medium world takes roughly 1 to 2%, a Huge one about 4%. If it runs out, the
+    game tells you and keeps running; download a world and delete it to make
+    room.
+
+
+DOWNLOAD AND UPLOAD A WORLD
+---------------------------
+
+  * Download is next to each world in My Worlds, and in the pause menu. It saves
+    your whole world as one small .json file: blocks, chests, items, map and
+    guests.
+  * Upload World is in My Worlds, or on the title screen if you have no worlds
+    yet. Pick a file and the game checks it, then shows its name, size,
+    difficulty and day before anything happens.
+  * It is added to your list as a new world. Nothing you already have is
+    replaced.
+  * The addons it was made with come along, whether or not you own them.
+  * Damaged files, and files that are not Experimental worlds, are refused and
+    change nothing.
+  * Use this to keep a backup or move to another computer. Your Piggy Bank coins
+    and unlocked addons stay in the browser and are not part of the file. In
+    multiplayer only the host can download the world.
+  * To keep or move everything (all worlds, coins, addons, pets, achievements
+    and settings), use Settings, Saves, Back up everything. Restoring that file
+    replaces what is there, after asking. It also works between the website and
+    the Windows app.
+
+
+SETTINGS
+--------
+
+Open them from the title screen, the pause menu, the gear in the corner, or with
+O. They are remembered in this browser and apply to every world. The pages are
+Sound & display, Controls, Controller, Character and Saves. The Windows app adds
+Desktop app, with fullscreen and Discord.
+
+  Setting                 What it does
+  ----------------------  ------------------------------------------------------
+  Mute                    Silences everything. Same as N
+
+  Sound Volume            Effects such as digging, hits and menus
+
+  Music Volume            The soundtrack. At 0 it is off
+
+  Zoom                    Same as [ and ]
+
+  Map                     Off, small or full. Same as M
+
+  FPS counter             Same as F3
+
+  Damage numbers          The red and white numbers over anything that is hit
+
+  Screen shake            Turn it off if slams and bombs bother you
+
+  Player names            Names and health bars over other players
+
+  Controls hint at start  The key list shown when a world opens
+
+  Controls                Every key, and a button to reset them. See Changing
+                          the keys
+
+  Character               Hair, skin and clothes, with Features+
+
+The volume and sound settings of the website itself still count: these sliders
+work on top of them.
+
+
+THE MENUS
+---------
+
+The title screen has three groups: playing (Continue, My Worlds, Create New
+World, Multiplayer), your collection (Workshop, Pets, Bestiary, Achievements),
+and options (Settings and this guide). The pause menu is sorted the same way:
+your collection, this world, and the game. It fits on the screen without
+scrolling. The list of keys has moved from there to Controls.
+
+
+THE BESTIARY
+------------
+
+Open Bestiary on the title screen or in the pause menu. It lists all 15 enemies
+and bosses in four groups: monsters, the Moon, bosses and trials. You see a dark
+shape until you have met one. After that its page shows its picture, how often
+you have defeated it, where it lives, its health and damage, what it drops and
+how to deal with it. It is shared by all your worlds.
+
+
+SOUND EFFECTS
+-------------
+
+Every sound is made by the game while you play; there are no audio files. They
+all follow Mute and Sound Volume. Some of them are worth listening for:
+
+  Sound                                   What it means
+  --------------------------------------  --------------------------------------
+  A heavy wooden clunk with a small bell  Mahoraga's wheel moved one notch.
+                                          After the last one comes a rising
+                                          chord: it has adapted
+
+  A bright metallic ring                  Something hit an adapted Mahoraga and
+                                          did nothing
+
+  Two short beeps                         A cut, a lightning bolt or a tail
+                                          strike is about to land
+
+  A plop, then a splash and a short       Your float has landed; something is
+  alarm                                   biting
+
+  A whine that climbs for a second and a  The Tailed Beast Bomb is charging
+  half
+
+  A low bell and a rumble                 Sukuna has opened his domain
+
+  A deep thud instead of a click on a     You did 25 damage or more
+  hit
+
+Swords, dashes, teleports, landings, menus and the hotbar have their own sounds
+too.
+
+
+THE SOUNDTRACK
+--------------
+
+Sixteen themes, played live by the game and not from audio files. They fade into
+each other as you move. A theme goes on your Jukebox list the first time you
+hear it, and stays there for every world.
+
+  Theme              When it plays
+  -----------------  --------------------------------------------------------
+  Green Hills        On the surface by day
+  First Light        On the surface between about 4 and 7:30 in the morning
+  Still Water        Beside a lake by day, and whenever you swim or fish
+  Quiet Stars        On the surface at night, and on the title screen
+  Hearth and Planks  While you stand in front of walls you built: your home
+  Above the Clouds   On a cloud, or more than about 12 tiles above the ground
+  Blood Moon         On the surface during a Blood Moon
+  Deep Water         Underground: tunnels, caverns and spider dens
+  End of the Line    In a mineshaft
+  One Sixth          On the Moon
+  Brick and Bone     Inside the dungeon
+  Crown and Eye      While the Slime King is alive, wherever you are
+  It Never Blinks    While the Watcher Eye is alive, wherever you are
+  The Conqueror      The Thragg trial
+  Ten-Tailed Storm   The Juubidara & Juubito trial
+  Malevolent Shrine  The Heian-Era Sukuna trial
+
+
+THE JUKEBOX
+-----------
+
+  * Craft a Jukebox from 12 wood and 4 iron at a workbench, and place it on
+    solid ground.
+  * Right click it or press F to see the themes. Ones you have not found yet
+    show a hint instead of a name.
+  * Loop repeats a theme, Play once stops at its end, and Play all goes through
+    every theme you have found.
+  * It replaces the music for anyone within about 26 tiles, and goes quiet for
+    you when you walk away. Boss music always wins.
+  * It keeps playing after you save and load. In multiplayer everyone can use it
+    and hears the same theme.
+
+Browsers do not let a page make sound until you click or press a key.
+
+
+================================================================================
+5. DAY, NIGHT AND SPAWNING
+================================================================================
+
+One game hour is 25 real seconds, unless the world was made with another day
+speed. A new world begins at 7:30 AM on day 1.
+
+  Clock          What changes
+  -------------  -------------------------------------------------------------
+  6:00 AM        The day counter goes up
+  7:00 AM        Full daylight. Night Eyes fly away and the Watcher Eye leaves
+  8 AM to 3 PM   The Traveling Merchant can arrive
+  8 AM to 5 PM   On some days, he can be found at the Wizard Tower
+  6:00 PM        The light starts to fade
+  About 7:00 PM  Night monsters begin, and the merchant packs up
+  7:30 PM        Fully dark
+  4:30 AM        The sky begins to brighten
+  About 5:20 AM  Night monsters stop appearing
+
+
+HOW MANY MONSTERS
+-----------------
+
+Monsters appear 22 to 39 tiles to one side of you. The game stops adding them
+once this many are alive:
+
+  Where and when           Most at once                    Time between attempts
+  -----------------------  ------------------------------  ---------------------
+  Surface, day             4                               4 seconds
+
+  Surface, night 1         3                               6 seconds
+
+  Surface, nights 2 and 3  4                               5 seconds
+
+  Surface, night 4 onward  5                               4 seconds
+
+  Surface, Blood Moon      2 more than that night would    2.8 seconds
+                           have
+
+  Underground              6                               2.5 seconds
+
+  In a mineshaft           2                               7 seconds
+
+  * Expert allows 1.5 times as many and adds them 1.5 times as fast.
+  * Each extra player raises the limit by half.
+  * You count as underground when you are more than 6 tiles below the surface
+    above you.
+  * No ordinary monsters appear while a boss is alive, apart from the slimes the
+    Slime King makes, the dungeon guards and den spiders.
+  * Monsters more than 70 tiles away are removed.
+
+
+WHAT APPEARS WHERE
+------------------
+
+  Place                                   Mix
+  --------------------------------------  --------------------------------------
+  Surface, day                            Green Slimes
+
+  Surface, night                          25% Zombies, 35% Night Eyes, 40%
+                                          slimes. From night 2, about a third of
+                                          those slimes are red
+
+  Caves down to 50 tiles                  Blue Slimes
+
+  Caves below 50 tiles                    Half Skeletons, half Blue Slimes
+
+  Mineshafts                              Half Zombies, half Spiders, at any
+                                          time of day
+
+  Spider dens                             4 Spiders each, on top of the cave
+                                          monsters
+
+  Dungeon                                 Only its own Skeleton guards
+
+  On the Wizard Tower's roof, or inside   Nothing
+  it
+
+  In front of walls you built             Nothing
+
+
+================================================================================
+6. THE WORLD AND ITS STRUCTURES
+================================================================================
+
+LAYERS
+------
+
+The corner of the screen shows your depth, measured from the average ground
+level. The depths below are measured from the ground directly above you, so on a
+hill or in a valley the two differ.
+
+  Tiles down      What is there
+  --------------  --------------------------------------------------------------
+  14 to 26 above  Clouds, some with a chest
+
+  Surface         Grass, trees, sand patches, cave mouths and the Wizard Tower
+
+  First 5 to 9    Dirt, usually 5 to 9 tiles deep. Worlds made by older versions
+                  have none in roughly their right-hand third
+
+  4 to 28         Shallow wooden chests
+
+  4 to 90         Coal
+
+  14 and below    Cave tunnels
+
+  28 and below    Iron ore, all the way to the bottom
+
+  29 to 90        More wooden chests
+
+  30 to 110       Spider dens
+
+  35 and below    Large open caverns
+
+  Below 40        The Miner Skeleton can visit
+
+  45 and below    Mineshafts, measured from the average ground level
+
+  Below 50        Skeletons
+
+  55 and below    Iron Chests
+
+  Bottom 3 or 4   Bedrock, which nothing can break
+
+
+NATURAL PLACES
+--------------
+
+[ Trees ]  Surface
+  A trunk 5 to 9 logs tall under a round crown. Cut the lowest log and
+  everything above comes down: one Wood per log, plus some Leaves and often a
+  Sapling. You can walk in front of trunks and leaves, and the Grappling Hook
+  does not catch on them.
+
+[ Sand patches ]  Surface
+  Strips 12 to 28 tiles wide and up to 5 deep: about 4 in a Small world, 7 in
+  Medium and 11 in Large. They are the only source of Sand, which both potions
+  need. Dig a whole patch when you find one.
+
+[ Lakes and pools ]  Surface and caves
+  Lakes fill valleys on the surface, a few in every world, and pools lie at the
+  bottom of caves. You can swim, dive and fish in them, or carry the water off
+  in a bucket. Features+ can leave them out of a world.
+
+[ Cave mouths ]  Surface
+  Openings where a tunnel breaks through the ground and leads down. Up to 4 in a
+  Small world, 7 in Medium and 11 in Large, never right beside the spawn.
+  Everywhere else the top 6 tiles are unbroken, so you have to dig.
+
+[ Tunnels and caverns ]  Underground
+  Winding tunnels run through the whole underground and often connect. From
+  about 35 tiles down they open into caverns. Carry platforms: tall shafts are
+  easy to drop into and awkward to climb without a hook.
+
+[ Clouds ]  Sky
+  Solid islands of Cloud Block, 9 to 21 tiles wide. Stack platforms, or fire a
+  Grappling Hook from a hill, to get up. Landing on one from far above gives a
+  soft bounce. They do not shade the ground below, and any pickaxe or bare hands
+  will dig them up.
+    - Height: 14 to 26 tiles above the ground
+    - Chest: On about 1 cloud in 3
+
+
+LOOT CHESTS
+-----------
+
+Chests are filled when the world is made and never refill. Once empty, you can
+break one and take it home.
+
+[ Wooden loot chest ]  Structure
+  Found on cave floors, and only a handful per world. The first ones are shallow
+  enough to reach on day 1. Ones more than 25 tiles down are titled Old Chest.
+    - Depth: 4 to 90 tiles down
+    - Rare weapon: 20% of chests
+
+[ Iron loot chest ]  Structure
+  Grey reinforced chests with bigger stacks and much better odds of a weapon or
+  tool.
+    - Depth: 55 tiles and below, plus 2 in the dungeon
+    - Rare weapon: 65% of chests
+
+What is inside is listed under Loot tables.
+
+
+SPIDER DENS
+-----------
+
+Low, wide hollows full of webs, 30 to 110 tiles down. A tunnel leads off to one
+side, usually into a nearby cave.
+
+  * Each den has 4 Spiders and one chest with its own loot, including a chance
+    at Yuri's Pen.
+  * Select a sword and drag it over the webs to clear them fast. Every web you
+    break is a Spiderweb.
+  * Three webs make a Cloth, and three cloth and some wood make a Bed. One den
+    has plenty.
+  * Dead spiders return after 2 minutes once you have moved at least 9 tiles
+    away from their post.
+  * You will see a den on the map as a pale, speckled patch once you have lit it
+    up.
+
+
+MINESHAFTS
+----------
+
+Old timber tunnels, 44 to 66 tiles long, on 2 or 3 levels. The pause menu tells
+you how far away the nearest one is and how deep.
+
+  * Each level has a chest, with its own loot: always coins and iron, often
+    coal, rails, torches and bombs.
+  * It is much calmer than the caves around it. At most 2 monsters are about at
+    once, only Zombies and Spiders, and they come far less often. Cave monsters
+    do not appear inside.
+  * Both ends of the top level lead out toward nearby caves. If you dig, you can
+    also drop straight in.
+  * Every second frame has a torch, so you can see where you are going.
+  * The frames give Wood, the rails give Mine Rails, and the background can be
+    taken down as Wood Wall.
+
+
+THE WIZARD TOWER
+----------------
+
+One per world, standing on the surface. The pause menu tells you how far away it
+is, and in which direction.
+
+  * Three lit floors joined by platforms, with a door on each side and a
+    Workbench on the ground floor. Nothing spawns inside, so it is also a good
+    first shelter.
+  * The chest on the top floor has travel supplies.
+  * On about 1 day in 4, from day 2, the message "A light burns in the Wizard
+    Tower today" appears. Get there between 8 AM and 5 PM and the Traveling
+    Merchant will be on the top floor with the Amulet of Sparking.
+  * The bricks and walls can be taken. Leave the top floor in place, or he has
+    nowhere to stand.
+
+
+THE DUNGEON
+-----------
+
+Every new world has one, deep down on the far left or far right. The pause menu
+tells you which side and how deep. It is three floors of blue brick guarded by 7
+Skeletons, with the Dungeon Chest behind a door at the very end.
+
+  +--------------------------------------------------------+
+  |           |            |            |                  +------
+  |  FLOOR 1      [2] iron chest                      [1] ENTRANCE
+  |-[3]----------------------------------------------------+------
+  |           |            |            |                  |
+  |  FLOOR 2               [4] iron chest                  |
+  |--------------------------------------------------[5]---|
+  |             #            |               |             |
+  |  [7] CHEST [6] door                          FLOOR 3   |
+  +--------------------------------------------------------+
+
+  1. Entrance. Always faces the middle of the world, lit by a torch. A tunnel
+     leads out toward the nearest cave.
+  2. Iron Chest on the top floor. 2 guards stand on this floor.
+  3. First shaft, at the far end, with platforms.
+  4. Iron Chest on the middle floor, which has 3 guards.
+  5. Second shaft, back on the entrance side.
+  6. Door to the treasure room. 2 guards are on the bottom floor.
+  7. Dungeon Chest, on a low step between two lanterns.
+
+  * Walk in through the tunnel, or mine through the wall with an iron or bone
+    pickaxe. Bombs do nothing to Dungeon Brick.
+  * Guards have 56 health, a quarter more than normal Skeletons, and drop the
+    usual bones and coins.
+  * A dead guard can return after 2 minutes, when someone is 13 to 52 tiles from
+    its post. Keep moving and the floors behind you stay quiet; wait around and
+    you can farm bones.
+  * No other monsters appear inside.
+  * Drink a Teleport Potion to go straight home with the loot.
+  * You can mine the brick and take down the dungeon walls to build with.
+
+
+================================================================================
+7. ENEMIES
+================================================================================
+
+All monsters hurt you by touching you. The numbers are for Classic and Hardcore,
+with Expert in brackets, and damage is before your armor.
+
+[ Green Slime ]  Enemy
+  The first thing you will meet. It waits between hops, so step back when it
+  jumps and hit it when it lands.
+    - Health: 16 (29)
+    - Damage: 8 (13)
+    - Found: Surface, day and night
+    - Drops: 1 to 2 Gel; 60% chance of 1 Coin
+
+[ Blue Slime ]  Enemy
+  A tougher, slightly faster slime, and the main source of gel in caves.
+    - Health: 26 (47)
+    - Damage: 12 (19)
+    - Found: Underground
+    - Drops: 1 to 2 Gel; 60% chance of 1 to 3 coins
+
+[ Red Slime ]  Enemy
+  The strongest normal slime, and the best one to farm for a Slime Crown.
+    - Health: 34 (61)
+    - Damage: 15 (24)
+    - Found: Surface at night, from night 2
+    - Drops: 2 to 3 Gel; 60% chance of 2 to 4 coins
+
+[ Zombie ]  Enemy
+  Slow and steady. It climbs steps and jumps walls about 3 blocks high. It
+  cannot open doors: it stands outside and knocks, which is only noise.
+    - Health: 40 (72)
+    - Damage: 13 (21)
+    - Found: Surface at night, and mineshafts at any time
+    - Drops: 2 to 6 coins
+
+[ Night Eye ]  Enemy
+  Flies in long swoops and carries its speed past you. Wait for it to come in,
+  or use arrows and shurikens. Any still alive at 7 AM fly off and take their
+  lenses with them.
+    - Health: 28 (50)
+    - Damage: 14 (22)
+    - Found: Surface at night
+    - Drops: 75% chance of a Lens (sometimes 2); 1 to 3 coins
+
+[ Spider ]  Enemy
+  Quick on the ground, climbs straight up walls, and leaps at you from 6 tiles
+  away. Fight on clear floor: webs slow you but not the spiders. After a leap it
+  pauses for a moment, and that is the time to hit it.
+    - Health: 30 (54)
+    - Damage: 12 (19)
+    - Found: Spider dens and mineshafts
+    - Drops: 1 to 2 Spiderweb; 2 to 5 coins
+
+[ Skeleton ]  Enemy
+  The toughest common enemy, and the only source of bones outside the Dungeon
+  Chest. It walks straight at you and jumps obstacles, so shoot it as it comes.
+  Dungeon guards have 56 health (101 on Expert).
+    - Health: 45 (81)
+    - Damage: 14 (22)
+    - Found: Caves below 50 tiles, and the dungeon
+    - Drops: 1 to 3 Bone; 4 to 10 coins
+
+[ Moon Crawler ]  Enemy
+  A hard shell on many legs. It runs at you and turns slowly. Low gravity gives
+  you all the time you need to jump over it.
+    - Health: 62 (112)
+    - Damage: 16 (26)
+    - Found: On and under the surface of the Moon
+    - Drops: 4 to 9 coins; 60% Stardust, 40% Moonstone
+
+[ Drifter ]  Enemy
+  A glowing bell that floats towards you and through your jump. Hit it on its
+  way in.
+    - Health: 46 (83)
+    - Damage: 14 (22)
+    - Found: Above the craters and in the caves of the Moon
+    - Drops: 3 to 7 coins and 1 or 2 Stardust
+
+  Note: Gel drops are one higher on Expert. If you carry Royal Gel, no slime
+  will chase or hurt you.
+
+
+================================================================================
+8. BOSSES
+================================================================================
+
+[ Slime King ]  Boss
+  What he does. Three hops toward you, a short crouch, then one huge leap. The
+  landing sends out a shockwave that hits anyone standing on the ground within 7
+  tiles.
+
+  At 85% health, and at every further 15% lost, he throws off 2 slimes, or 3
+  once he is under half. Below half health he also moves 35% faster. If you run
+  or wall him off, he fades out and reappears near you.
+
+  How to beat him. Clear a flat strip about 40 tiles wide. When he crouches, get
+  ready; be in the air when he lands. Shoot him while he hops, and clear the
+  small slimes when they crowd you. Iron Armor and 3 or 4 potions are a
+  comfortable start.
+
+  Every player gets: 25 to 40 gel, 12 to 22 iron, 3 to 5 Healing Potions, 60 to
+  90 coins, a Slime Trophy, and Royal Gel the first time. On Expert there are 10
+  more gel. In worlds made with The Shinobi Way there is a 50% chance of Ninja
+  Armor too, if you do not have it.
+    - Health: 700 (Expert 1260), plus 50% for each extra player
+    - Touch damage: 24 (38)
+    - Slam damage: 18 (29)
+    - Summon: Use a Slime Crown: any time, anywhere with enough room
+    - Also: May turn up by himself on a busy night
+
+[ Watcher Eye ]  Boss, night only
+  Phase 1. It hovers about 8 tiles above you and fires a dark bolt every 1.4
+  seconds, sometimes three at once. Every few seconds it stops, glares, and
+  charges once.
+
+  Phase 2, at half health. It spins and tears open into a mouth. It is now half
+  again as fast, hovers closer, fires a pair of bolts every second, and charges
+  three times in a row.
+
+  The Eye and its bolts pass straight through blocks, so a roof will not protect
+  you.
+
+  How to beat it. Start right after dark: you then have close to 5 real minutes.
+  Fight on open, flat ground and keep running sideways, because a charge aims at
+  where you were when it began. Save your big hits for the pause after a charge.
+  A bow works; shurikens, Starfury, the Gear 2 Rubber Fist and the Rasengan are
+  quicker. Wear Shadow Armor if you can: bolts then do 6 damage instead of 16.
+
+  Every player gets: 80 to 120 coins, 4 to 6 Healing Potions, 3 to 5 lenses, and
+  the Optic Staff the first time.
+    - Health: 900 (Expert 1620), plus 60% for each extra player
+    - Touch damage: 22 (35), then 29 (46) in phase 2
+    - Bolt damage: 16 (26)
+    - Summon: Use a Suspicious Eye between about 7 PM and 5:20 AM
+    - Leaves: At 7 AM. You get the Suspicious Eye back
+
+  Note: You can fight both bosses as many times as you like. If you quit during
+  a fight you started with an item, the item is returned.
+
+
+================================================================================
+9. NPCS AND SHOPS
+================================================================================
+
+Two merchants wander through the world. Walk up and press F, or right click
+them. They cannot be hurt, they only take coins, and they leave if you get more
+than 110 tiles away.
+
+[ Traveling Merchant ]  Surface, daytime
+  Appears 12 to 30 tiles away, and a message tells you. Each visit he carries
+  either Starfury or the Frost Blade, never both. He is the main source of Red
+  Brick and Lanterns; a few of each are built into the Wizard Tower and the
+  dungeon.
+
+  At the Wizard Tower he sells everything below and the Amulet of Sparking for
+  75 coins.
+    - Arrives: 8 AM to 3 PM while you are on the surface, once a day at most
+    - Stays: 3 minutes, or until 7 PM. A little over 4 minutes at the Wizard
+      Tower
+    - At the tower: About 1 day in 4, between 8 AM and 5 PM
+    - Greeting: "Rare goods from far away. Coins only!"
+
+  For sale                 Amount  Price
+  -----------------------  ------  ---------
+  Wand of Sparking         1       60 coins
+  Starfury or Frost Blade  1       110 coins
+  Healing Potion           2       12 coins
+  Lantern                  1       10 coins
+  Red Brick                25      10 coins
+
+[ Miner Skeleton ]  Deep underground
+  Friendly, despite looking like a Skeleton: look for the yellow helmet. He
+  sells the Bone Pickaxe, the fastest pickaxe in the game, which cannot be
+  crafted.
+    - Arrives: While you are more than 40 tiles below the surface
+    - Stays: 2 and a half minutes; at least 5 minutes between arrivals
+    - Greeting: "Rattle rattle. Need tools for the deep?"
+
+  For sale      Amount  Price
+  ------------  ------  --------
+  Bone Pickaxe  1       75 coins
+  Torch         12      4 coins
+  Bomb          5       15 coins
+  Arrow         25      6 coins
+
+  Note: Bring 75 coins on deep trips and keep 110 for surface mornings. In
+  multiplayer, merchants arrive near the host, and everyone can buy from them.
+
+
+================================================================================
+10. WORKSHOP AND ADDONS
+================================================================================
+
+Addons add items and features to the game. You unlock them once with coins from
+your Piggy Bank, in the Workshop on the title screen or in the pause menu, and
+then switch each one on or off whenever you like.
+
+  Addon                  Price       What it adds
+  ---------------------  ----------  -------------------------------------------
+  Features+              100 coins   Character customization, Tiny and Huge
+                                     worlds, and Custom World Creation
+
+  DDLC+                  1000 coins  Rope, Hanging Rope, Monika's Ribbon and
+                                     Yuri's Knife
+
+  The Shinobi Way        1500 coins  Ninja Armor, a dash and the Summoning
+                                     Scroll
+
+  To the Moon and Back!  1200 coins  A rocket, the Moon, the Space Suit, Moon
+                                     Boots and the Lunar Blade
+
+
+ADDONS ARE LOCKED IN WHEN A WORLD IS MADE
+-----------------------------------------
+
+  * A world gets the addons that are switched on at the moment you create it,
+    and keeps exactly those forever.
+  * Switching an addon on later does nothing in worlds you already have.
+    Switching it off does not take it away from them either.
+  * The tag next to a world, such as [DDLC+, The Shinobi Way] or [Vanilla],
+    shows what it has. The pause menu shows it too.
+  * Worlds from before the Workshop are [Vanilla].
+  * In a world without an addon, its recipes are hidden and its items cannot
+    exist, not even through cheats.
+
+
+THE PIGGY BANK
+--------------
+
+  * Craft a Piggy Bank from 8 iron at a workbench and place it on solid ground,
+    in any world.
+  * Right click it or press F, then pay in 10, 100 or all of the coins you are
+    carrying.
+  * The coins leave that world and join one balance shared by all your worlds.
+    That balance pays for addons and for the Pets menu.
+  * It only goes one way. Coins you pay in cannot be taken out again, in any
+    world. Keep enough for the merchants.
+  * You can have as many as you like; they all lead to the same balance.
+    Breaking one gives you the bank back and loses nothing.
+  * Worlds with cheats cannot pay in. Coins are free there, so the bank refuses
+    them and says why. Everything the balance buys works in all your worlds, and
+    this keeps it fair.
+  * The balance belongs to your browser, so clearing site data deletes it. In
+    multiplayer each player pays into their own.
+
+
+FEATURES+
+---------
+
+The Character part of Settings opens up. Choose from 7 skin colors, 9 hair
+colors, 6 hair styles and 8 outfits, and decide whether your accessory is
+visible. Your look shows in every world made with Features+, and other players
+there see it. Armor covers your clothes, but not your hair unless it has a mask.
+
+The world creation screen also gains two sizes: Tiny (400 x 200) and Huge (2400
+x 500).
+
+
+CUSTOM WORLD CREATION
+---------------------
+
+With Features+ on, open Custom World on the creation screen. Everything starts
+at the standard value, and a world made with nothing changed is exactly the
+world you would get without it. Settings cannot be changed after the world is
+made.
+
+  Setting                          Range        What it does
+  -------------------------------  -----------  --------------------------------
+  Ore richness                     25% to 300%  How much coal and iron is in the
+                                                ground
+
+  Loot chests                      0% to 300%   Chests lying around underground.
+                                                Dungeon, tower, den, mineshaft
+                                                and cloud chests stay
+
+  Trees                            0% to 300%   How thick the forests are. At 0%
+                                                there are none, so wood only
+                                                comes from chests and structures
+
+  Day and night speed              25% to 400%  From a 40-minute day down to 2
+                                                and a half minutes
+
+  Hills                            0% to 200%   From completely flat ground to
+                                                mountains and deep valleys
+
+  Dungeon, Mineshafts, Wizard      On or off    Leaves that structure out. So do
+  Tower, Spider Dens, Clouds,                   its items: no dungeon means no
+  Lakes and pools                               Rasengan
+
+
+WORLD PRESETS
+-------------
+
+  * Copy Preset on the creation screen, or Copy World Preset in the pause menu
+    of a world, copies one line that starts with EXP1. It holds the size, the
+    exact seed and all custom settings.
+  * Paste Preset fills in the whole form from it. You can also paste the line
+    into the box yourself.
+  * The same preset always makes the same world. Chest loot can differ if your
+    addons are not the same as the ones it was made with; the form tells you.
+  * Anyone can share and use the seed and the normal sizes. Custom settings and
+    the Tiny and Huge sizes need Features+ on both sides.
+  * A line that is cut off or has a typo is refused and changes nothing.
+
+
+DDLC+
+-----
+
+  * Rope is in about 70% of all chests. You can also make 3 from a Cloth or 2
+    from 6 Leaves, anywhere.
+  * Hanging Rope takes 15 rope. Aim it at a merchant or another player within 9
+    tiles and click. They are stunned, fade out over a second and a half, and
+    reappear at their own spawn point: a player at their bed or the world spawn,
+    a merchant where they first arrived. Nobody is hurt or loses anything.
+  * Each throw uses up one Hanging Rope. A throw that misses uses nothing. It
+    works on players even when Friendly Fire is off.
+  * Monika's Ribbon takes 15 cloth, and raises both your health and your mana by
+    50 while you wear it.
+  * Yuri's Knife takes 12 iron and Yuri's Pen, which is used up. It stabs ten
+    times a second.
+
+
+THE SHINOBI WAY
+---------------
+
+  * Ninja Armor costs 25 iron, or the Slime King drops it half the time. It has
+    8 defense, and you run 25% faster and jump a little higher.
+  * Dash with Left Shift, in the direction you are moving. It covers about 6
+    tiles, costs 5 mana and can be used twice a second. It works in the air and
+    needs no item.
+  * Summoning Scroll takes 15 cloth. It is never used up.
+
+
+TO THE MOON AND BACK!
+---------------------
+
+  1. Make a Rocket at a workbench: 30 iron, 8 rubber, 2 lenses and 10 coal.
+     Place it on solid ground with open sky above it.
+  2. Have 5 Coal on you, the fuel for one trip. Right click the rocket or press
+     F, and again to confirm.
+  3. You land next to a rocket on the Moon. Open that one the same way to fly
+     home. The way back is free.
+
+  * The Moon is a map of its own, 540 x 180 tiles, and is saved with the world.
+    What you dig, build and explore there stays. Each world has its own Moon.
+  * Gravity is a third of normal. You jump about 13 tiles high and come down
+    slowly.
+  * Air lasts 90 seconds, then you lose health. It refills next to the rocket
+    and wherever there is a wall behind you that was built: a small hut with
+    Hull Wall will do. In a Space Suit you can stay as long as you like.
+  * Under the dust is Moon Rock with iron, coal and glowing Moonstone, which
+    needs a stone pickaxe or better. Shafts lead down into the caves on both
+    sides of the landing site.
+  * Others were here first. Two small huts with an Iron Chest stand not far from
+    the landing site, and a larger moon base lies further out. Its Dungeon Chest
+    has a Lunar Blade, and up to 7 supply chests lie in the caves.
+  * Moon Crawlers and Drifters live there.
+  * The top right corner shows the direction and distance to the rocket. The
+    rocket you came in cannot be broken up there, so there is always a way home.
+    If you die, you come back near it.
+  * In multiplayer only the host can launch, and everyone rides along. Whoever
+    joins later arrives where the others are.
+
+
+SUMMONING ALLIES
+----------------
+
+Select the Summoning Scroll and right click. The menu lists every kind of enemy
+and boss that has been defeated in that world, and clicking one calls it to your
+side.
+
+  Ally                Health  Damage a hit  Moves
+  ------------------  ------  ------------  ---------------
+  Green Slime         70      9 to 12       Hops
+  Blue Slime          90      12 to 15      Hops
+  Red Slime           110     15 to 18      Hops
+  Spider              100     15 to 18      Runs and climbs
+  Zombie              150     16 to 19      Walks and jumps
+  Skeleton            160     19 to 22      Walks and jumps
+  Night Eye           90      14 to 17      Flies
+  Slime King (boss)   320     28 to 31      Hops
+  Watcher Eye (boss)  280     30 to 33      Flies
+
+  * You have one ally at a time. Calling another replaces it, and the scroll
+    needs 8 seconds in between. You can also send your ally home.
+  * It follows you, attacks anything hostile within about 15 tiles, and
+    reappears next to you if it falls behind.
+  * Enemies it touches hurt it back for half their damage. After 4 quiet seconds
+    it heals. If it is defeated, call it again.
+  * What it kills counts as your kill, so the coins and drops are yours.
+  * A blue bar over its head tells you it is on your side. Allies are not saved;
+    call them again after loading.
+  * In multiplayer each player can have one. The list of defeated enemies is
+    shared by everyone in the world.
+
+
+ADDONS IN MULTIPLAYER
+---------------------
+
+The host's world decides. Everyone in it can use exactly the addons it was made
+with, whether or not they have unlocked them, and nothing else works there. When
+you join, a message tells you if that differs from your own Workshop, and the
+pause menu lists the world's addons.
+
+
+================================================================================
+11. PET COMPANIONS AND TRIALS
+================================================================================
+
+Pets belong to you, not to a world. The Pets menu costs 500 Piggy Bank coins,
+once; that also opens the trials. Anyone who already had a pet keeps access for
+free. Open Pets on the title screen or in the pause menu to see what each one
+needs, start its trial and equip it. One pet comes along at a time, in any
+world, vanilla ones too, unless it was made with Disable Pets, next to your
+armor, accessory and Summoning Scroll ally. A new pet starts at bond level 1 and
+needs a Pet House somewhere in the world before it will come along; from level 3
+it follows you into any world. See Pet Houses and bond levels. What pets defeat
+drops its loot for you. None of them can be hurt, except Mahoraga.
+
+
+PET HOUSES AND BOND LEVELS
+--------------------------
+
+Craft a Pet House from 1 bed, 2 cloth and 10 wood at a workbench and place it on
+solid ground. One is enough for the whole world and for all your pets. If it is
+broken, pets below level 3 leave until another one stands.
+
+Every pet has its own bond, from level 1 to 5. It grows by 1 for every 10
+seconds together and by 1 for every hit the pet lands (8 for the Grim Reaper,
+which strikes rarely). Worlds with cheats and trials do not count. Levels never
+change damage or speed.
+
+  Level  Bond  What it brings
+  -----  ----  -----------------------------------------------
+  1      0     Needs a Pet House
+  2      60    A trail of sparks
+  3      180   Follows you into any world, no Pet House needed
+  4      400   A glowing aura
+  5      800   A golden aura with orbiting stars
+
+Trials lend your pet a place to stay: any pet you own can come, whatever its
+level. Each of the three arenas has its own layered scenery, with a ruined city,
+stone spires over a sea of clouds, or a temple town in the pines.
+
+[ Ragnar ]  Pet
+  An armored orange beast, as big as a horse, with a hooked beak full of fangs.
+  It runs at your side and jumps walls. In a fight it takes turns biting and
+  raking with its claws, spins and sweeps its tail when it is surrounded, and
+  crouches to pounce on anything 4 to 8 tiles away. If it falls too far behind
+  it appears next to you.
+    - Unlock: Defeat the Slime King and the Watcher Eye, each in any world
+      without cheats, then beat Thragg
+    - Bite: 15 to 19
+    - Claws: Two rakes of 9 to 12
+    - Tail sweep: 14 to 18 to everything around it
+    - Pounce: 22 to 28, at most every 3 seconds
+    - Range: Charges enemies within 14 tiles, and stays within 18 tiles of you
+
+[ The Grim Reaper ]  Pet
+  Drifts behind you, through walls if it has to. Every 10 to 15 seconds it picks
+  the nearest enemy within 15 tiles and swings once. The Pets menu lists the
+  enemies you still need.
+    - Unlock: Defeat at least one of each of the 7 standard enemies, then pay
+      100 Piggy Bank coins in the Pets menu
+    - Damage: Any normal enemy: gone in one swing. Bosses: 10% of their full
+      health
+    - Cooldown: 10 to 15 seconds
+
+[ The 10 Tails ]  Pet
+  It floats behind your shoulder, a small version of itself, and attacks
+  whatever comes near. It also gives you the 10 Tails Summoning Jutsu: the small
+  one disappears and the beast itself rises behind you, full-size, about 17
+  tiles tall, with ten tails that end in hands. It goes through its attacks in a
+  fixed order and turns towards whatever is nearest. Bosses are hit like
+  anything else. It does not break blocks or hurt players.
+    - Unlock: Own The Shinobi Way in the Workshop, then beat Juubidara & Juubito
+      and choose it, or win the Rematch if you chose the transformation first
+    - At your side: A tail for 12 to 16 up close, an energy shot for 10 to 14
+      from up to 14 tiles away, every 2.6 seconds. 5 extra mana a second
+    - Jutsu: G, or the button in the bottom right corner
+    - Lasts: 15 seconds, then 60 seconds from the call until the next one
+    - Range: Looks for enemies within 30 tiles
+
+[ Ten-Tails Jinchuriki Mode ]  Transformation
+  Not a pet: it changes you, so you can use it together with one, in every world
+  and for as long as you like. In the air you hover instead of falling.
+
+  Every ranged attack also throws one of your orbs, which bends towards the
+  nearest enemy. While you block, the orbs close around you and each hit costs
+  one orb instead of health. With none left, hits go through. Dying ends the
+  form.
+
+  The ultimate spends all six orbs at once. They gather above your head for 0.7
+  seconds while you can barely move, then fly where you aim as one sphere and
+  burst on the first thing they touch. It never breaks blocks. Being stunned or
+  bound while charging cancels it, and you keep the orbs.
+    - Unlock: Choose it after your first win against Juubidara & Juubito, or win
+      the Rematch if you chose the pet first
+    - Keys: R to change, Space to rise, S to sink, C to block, V for the
+      ultimate
+    - Bonus: 35% more speed, 35% more damage to monsters
+    - Orbs: Six. Each one hits for 20 to 24 before the bonus, and grows back in
+      1.1 seconds
+    - Ultimate: 10 hits of 26 to 30 before the bonus, about 4.5 tiles in every
+      direction. Needs all six orbs, then 12 seconds to recover
+
+
+WHAT THE 10 TAILS DOES
+----------------------
+
+  Attack             Warning                What happens           Damage
+  -----------------  ---------------------  ---------------------  -------------
+  Tail strikes       Red marks on the       Three tails crash      34 to 42 each
+                     targets                down one after
+                                            another, on three
+                                            enemies or three
+                                            times on the same one
+
+  Ground slam        A raised fist, and     The fist hits the      55 to 65
+                     the ground glows red   ground and a wave of
+                                            broken rock runs 25
+                                            tiles both ways
+
+  Claw sweep         The arm is drawn back  Four huge claw marks,  60 to 70
+                                            hitting everything up
+                                            to 15 tiles ahead and
+                                            throwing it back
+
+  Tailed Beast Bomb  1.6 seconds of         A black sphere that    150 to 170
+                     charging, with a       bursts 8 tiles wide
+                     dotted line to the     in every direction
+                     target
+
+In its 15 seconds it uses the tail strikes three times and everything else
+twice. It attacks even when nothing is near.
+
+[ Mahoraga ]  Pet
+  A white giant, three times your height, who fights at your side with the Sword
+  of Extermination. The eight-spoked Dharma wheel floats above its head.
+
+  Adaptation. The wheel only answers when your own health is below 20%. If it is
+  ready then, it turns, one heavy clunk at a time, for about a second. Then
+  Mahoraga is adapted: the wheel glows and keeps spinning, the blade leaves
+  golden trails, and anything that hits it only shows ADAPTED. You do not have
+  to press anything. The box in the bottom right corner shows how long the buff
+  lasts and when the wheel is ready again.
+
+  When it is not adapted it can be hurt by touching enemies and by shots in
+  trials, which it stops with its body. At 0 health it kneels for 10 seconds and
+  comes back with full health. It never dies for good. Switching to another pet
+  does not reset the wheel.
+    - Unlock: Beat Heian-Era Sukuna. Nothing else is needed, so you can try on
+      day 1
+    - Damage: Two cuts for 11 to 14, then a cleave for 18 to 22 that hits
+      everything in front
+    - Health: 260. It heals by itself after 4 seconds without being hit
+    - Adapts: Only while you have less than 20% health
+    - Adapted: 10 seconds: double damage, double movement and attack speed, and
+      nothing can hurt it
+    - Wheel cooldown: 60 seconds, counted from when the 10 seconds end
+
+
+HOW TRIALS WORK
+---------------
+
+  * A trial is a boss fight in an arena of its own. Start it from the Pets menu.
+    It is for one player, so leave a multiplayer room first.
+  * Your world is saved before you go, and you return to exactly where you
+    stood. Nothing of yours is used up or lost, win or lose, not even in a
+    Hardcore world.
+  * Pick your gear first: up to 4 weapons, one armor and one accessory, all lent
+    for free, plus 5 Healing Potions, a Grappling Hook and ammunition. Items
+    from addons are there if you own the addon. Your choice is remembered.
+  * The arena cannot be broken or built in.
+  * Each trial opens with a short cutscene, and the bosses speak up when they
+    change phase, use a big attack, win or lose. Space, Esc or a click skips the
+    scene.
+  * You can fight again as often as you like, and bring a pet you already have.
+
+[ Heian-Era Sukuna ]  Trial boss
+  The hardest fight in the game, although nothing is needed to try it: press
+  Fight Sukuna in the Pets menu. He has four arms, a trident and a thunderbolt.
+  He walks the floor and rises after you if you climb. He chains his attacks,
+  and if you stand there hitting him he answers with a rush at once. Everything
+  he does is drawn before it hurts.
+
+  Dismantle. Thin red lines appear across you and become cuts about half a
+  second later. Step off the line. From phase 2 he ends it with cuts that fly
+  across the arena.
+
+  Cleave. A glint, a rush straight at you, and a swing with all four arms, two
+  to four times in a row. Dodge across his path, or jump over him.
+
+  Plunge. He shoots up above you and comes down trident first. Run, then jump
+  the shockwave.
+
+  Lightning. Yellow columns mark where bolts will come down, walking after you.
+  Keep moving the same way.
+
+  Flame arrow. He draws a bow of fire for about a second. It bursts 3 tiles wide
+  and leaves the floor burning for 2 seconds, so a platform is the best place to
+  be.
+
+  Phase 2, at two thirds: faster, with more of everything, and a net of slanted
+  cuts across the arena. Stand in a gap.
+
+  Phase 3, at 42%: he opens his domain.
+    - Health: 3800
+    - Dismantle: 28 a cut
+    - Flying cuts: 26
+    - Cleave: 38
+    - Plunge: 40, then shockwaves for 26
+    - Lightning: 30
+    - Flame arrow: 35, then 14 from the fire on the floor
+    - Domain: 24 to 28 a cut, and about 3 health a second
+    - Unlocks: Mahoraga
+
+
+TRUE DOMAIN EXPANSION
+---------------------
+
+A black barrier closes over the arena, the floor floods, and the Crimson Shrine
+rises in the middle. Sukuna stands before it in prayer, and the domain lasts 15
+seconds.
+
+  * The air itself cuts. You lose about 3 health a second the whole time. Armor
+    does not help, and you do not heal by yourself. Potions still work.
+  * Five patterns in turn, each drawn first: a star of cuts on you, a rain of
+    upright ones with gaps between them, two level ones to jump over or drop
+    under, a slanted net, and a run of cuts that follows you.
+  * Break it. The second bar shows how much the domain can take: 460 damage.
+    Break it and he is stunned for 4 seconds, and every hit then does half as
+    much again. This is your best chance in the whole fight, so have a Rasengan
+    ready.
+  * Or outlast it. After 15 seconds it falls by itself, but you get no opening.
+  * He opens it again about 20 seconds later, or 26 if you broke it. Go into
+    phase 3 with your health full and a potion ready.
+
+[ Thragg ]  Trial boss
+  Phase 1. He circles you in the air, stops with a glint, and dashes straight
+  through you, twice in a row. Now and then he shoots up and dives; the landing
+  sends a wave along the floor both ways. Jump over it.
+
+  Phase 2, at two thirds. Three dashes, all faster, and he throws three bolts at
+  a time while he circles.
+
+  Phase 3, at one third. Four or five dashes with almost no gap.
+
+  How to beat him. The glint is your warning: a dash aims at where you are at
+  that moment, so move across it, not away from it. Hit him while he circles and
+  right after a dive, when he needs a moment. Cloud Boots clear the shockwaves
+  with room to spare.
+    - Health: 2400
+    - Dash: 30
+    - Dive: 35, then shockwaves for 20
+    - Bolts: 16 each
+    - Unlocks: Ragnar
+
+[ Juubidara & Juubito ]  Trial bosses
+  Both at once. Juubidara stays far away and fills the air: black orbs that
+  follow you, rings of them, and rocks from the sky. Juubito vanishes, reappears
+  beside you, and dashes a moment later, two or three times in a row. He cannot
+  be hit while he is gone.
+
+  When they have lost 40% of their health together, both speed up and attack in
+  longer runs. When one falls, the other is enraged and faster still.
+
+  How to beat them. Orbs turn slowly, so let them come close and then change
+  direction. Keep moving, but not in a straight line, because the rocks fall a
+  little ahead of you. Beat Juubito first if his dashes bother you; a lone
+  Juubidara is easier to read. Monika's Ribbon or Yuri's Pen give you room for
+  mistakes.
+
+  The Rematch. Once you own either reward, every fight against them is the
+  harder version: more health, 15% more damage on contact, faster attacks, and
+  both stay closer. Each also has big attacks, announced by a line of speech:
+
+  Meteor. Juubidara raises his arms, the air pulls you down and a red mark on
+  the floor follows you. It stops following just before the meteor falls, so run
+  then, and jump the shock waves.
+
+  Sweeping beam. A thin line shows where it starts. It turns after you slowly,
+  so keep moving away from it.
+
+  Teleport barrage. Juubito warps and dashes four times in a row with three orbs
+  each time, then drops on you staff first. The landing breaks the floor into
+  flying rocks. He stands still for a second afterwards: that is your opening.
+    - Health: 1300 each. Rematch: 1950 each
+    - Juubidara: Black orbs for 16 or 17, falling rocks for 22
+    - Juubito: Dash for 28, orbs for 17
+    - Unlocks: Your choice of The 10 Tails or Ten-Tails Jinchuriki Mode. The
+      Rematch gives you the other one
+
+
+================================================================================
+12. ACHIEVEMENTS
+================================================================================
+
+There are 39, shared by all your worlds. A message pops up when you make one,
+and Achievements on the title screen or in the pause menu lists them all with
+your progress.
+
+  * Nothing counts in a world with cheats.
+  * What you did before achievements existed counts where the game can still
+    tell: enemies and bosses beaten in your saved worlds, coins banked and
+    addons unlocked.
+  * In multiplayer, everyone in the room gets credit when an enemy or boss is
+    beaten.
+  * They are stored in your browser, like your Piggy Bank.
+
+  Achievement                    How to get it
+  -----------------------------  -----------------------------------------------
+  Timber!                        Chop down a tree.
+
+  Bench Press                    Craft a Workbench.
+
+  Strike Iron                    Get your first Iron Ore.
+
+  Serious Digging                Craft an Iron Pickaxe.
+
+  Suited Up                      Put on any armor.
+
+  A Place to Wake Up             Set your spawn point at a bed.
+
+  Still Here                     See the sun rise on a new day.
+
+  End of the Line                Walk into a mineshaft.
+
+  Pointy Hat Required            Step inside the Wizard Tower.
+
+  Head in the Clouds             Stand on a cloud.
+
+  Going Down                     Reach depth 120.
+
+  Uninvited Guest                Enter the Dungeon.
+
+  Finders Keepers                Open an Iron or Dungeon Chest.
+
+  Red Night                      Live to see a Blood Moon set.
+
+  Gone Fishing                   Catch your first fish or crate.
+
+  Midas Scales                   Catch a Golden Carp.
+
+  One Small Step                 Land on the Moon (To the Moon and Back!).
+
+  World Builder                  Create a world with custom settings
+                                 (Features+).
+
+  First Splat                    Defeat any enemy.
+
+  Field Guide                    Defeat all 7 kinds of standard enemy.
+
+  Dethroned                      Defeat the Slime King.
+
+  Staring Contest                Defeat the Watcher Eye.
+
+  Conqueror, Conquered           Win the trial against Thragg.
+
+  Two Against You                Win the trial against Juubidara and Juubito.
+
+  Regicide, Barehanded Optional  Win the trial against Heian-Era Sukuna.
+
+  Fair Trade                     Buy something from a merchant.
+
+  Feed the Pig                   Pay coins into a Piggy Bank.
+
+  Nest Egg                       Bank 100 coins in total.
+
+  Swine Dining                   Bank 1,000 coins in total.
+
+  Some Assembly Required         Unlock a Workshop addon.
+
+  Full Shelf                     Unlock every Workshop addon.
+
+  House Band                     Play a theme on a Jukebox.
+
+  The Whole Album                Find all 16 Jukebox themes.
+
+  Better Together                Play with another player.
+
+  Good Company                   Unlock a Pet Companion.
+
+  Grim Discount                  Hire The Grim Reaper.
+
+  Cover Your Ears                Use the 10 Tails Summoning Jutsu.
+
+  What Goes Around               See Mahoraga's wheel turn.
+
+  Full House                     Unlock every Pet Companion.
+
+
+================================================================================
+13. ITEMS
+================================================================================
+
+Every item in the game. Damage figures include the small random bonus each hit
+gets.
+
+
+WEAPONS COMPARED
+----------------
+
+  Weapon       Damage       Hits a       Damage a     Reach         Uses
+                            second       second
+  -----------  -----------  -----------  -----------  ------------  ------------
+  Bare fists   4 to 6       2.4          12           Melee         Nothing
+
+  Wood Sword   8 to 10      2.8          25           Melee         Nothing
+
+  Stone Sword  12 to 14     3.1          41           Melee         Nothing
+
+  Iron Sword   17 to 19     3.6          64           Melee         Nothing
+
+  Kunai        9 to 11      6.7          67           Melee         Nothing
+
+  Yuri's       15 to 17     10           160          Melee         Nothing
+  Knife                                                             (DDLC+)
+
+  Starfury     18 to 20     3.3          63 plus the  Melee, star   Nothing
+                                         star         29 tiles
+
+  Frost Blade  20 to 22     3.3          70 plus the  Melee, bolt   Nothing
+                                         bolt         33 tiles
+
+  Lunar Blade  25 to 27     3.6          93 plus the  Melee, bolt   Nothing
+                                         bolt         33 tiles      (Moon)
+
+  Wooden Bow   10 to 12     2.2          24           Long, arcs    Arrows
+                                                      down
+
+  Shuriken     11 to 13     5            60           Long, drops   Itself
+                                                      late
+
+  Rubber Fist  20 to 23     2.2          47           8 tiles       Nothing
+
+  Gear 2       28 to 31     3.1          92           13 tiles      Nothing
+  Rubber Fist
+
+  Wand of      9 to 11      3.6          36           Medium,       5 mana
+  Sparking                                            bounces
+
+  Rasengan     16 to 19,    One cast     Up to about  4 tiles       20 mana
+               about 6      each 0.75 s  110 a cast
+               hits
+
+  Optic Staff  33 to 39     3.1          113          29 tiles      5 mana
+
+  Bomb         45           One each     Explodes     4 tile blast  Itself
+                            0.6 s        after 2 s
+
+Damage per second assumes every hit lands on one target. Melee weapons hit the
+monster under your cursor within 6.5 tiles, or one right in front of you.
+
+
+PICKAXES
+--------
+
+[ Wood Pickaxe ]  Pickaxe
+  Your first real tool. Breaks stone and coal.
+    - Digging speed: x1 (hands are x0.5)
+    - Damage: 5 to 7, every 0.4 s
+    - Craft: 8 Wood. At a workbench
+
+[ Stone Pickaxe ]  Pickaxe
+  The first pickaxe that can mine iron ore.
+    - Digging speed: x1.5 (hands are x0.5)
+    - Damage: 6 to 8, every 0.38 s
+    - Craft: 3 Wood, 12 Stone. At a workbench
+
+[ Iron Pickaxe ]  Pickaxe
+  Breaks everything except bedrock, including Dungeon Brick.
+    - Digging speed: x2.2 (hands are x0.5)
+    - Damage: 8 to 10, every 0.36 s
+    - Craft: 3 Wood, 12 Iron Ore. At a workbench
+    - Also from: Loot chests: mineshaft
+
+[ Bone Pickaxe ]  Pickaxe
+  Same strength as iron but nearly half again as fast. It cannot be crafted.
+    - Digging speed: x3.2 (hands are x0.5)
+    - Damage: 10 to 12, every 0.34 s
+    - From: Miner Skeleton: 75 coins
+
+
+SWORDS AND BLADES
+-----------------
+
+[ Wood Sword ]  Sword
+  Twice the damage of bare fists.
+    - Damage: 8 to 10, every 0.36 s
+    - Craft: 7 Wood. At a workbench
+
+[ Stone Sword ]  Sword
+  A cheap step up that carries you to iron.
+    - Damage: 12 to 14, every 0.32 s
+    - Craft: 2 Wood, 10 Stone. At a workbench
+
+[ Iron Sword ]  Sword
+  Solid for most of the game, and needs no ammo or mana.
+    - Damage: 17 to 19, every 0.28 s
+    - Craft: 2 Wood, 10 Iron Ore. At a workbench
+
+[ Kunai ]  Sword
+  Very fast stabs with little knockback, so targets stay in reach. Best against
+  one enemy at a time.
+    - Damage: 9 to 11, every 0.15 s
+    - Craft: 6 Iron Ore. At a workbench
+    - Also from: Loot chests: wooden, iron, spider den, mineshaft
+
+[ Yuri's Knife ]  Sword
+  Ten stabs a second with almost no knockback: the highest damage a second of
+  any blade. Making it uses up the pen.
+    - Addon: DDLC+: only in worlds made with it
+    - Damage: 15 to 17, every 0.1 s
+    - Craft: 12 Iron Ore, 1 Yuri's Pen. At a workbench
+
+[ Starfury ]  Sword
+  A swing also throws a star for 16 to 19 damage, a little under twice a second.
+  The star can hit up to 3 enemies in a line.
+    - Damage: 18 to 20, every 0.3 s
+    - From: Loot chests: wooden, iron, cloud; Traveling Merchant: 110 coins
+      (some visits)
+
+[ Frost Blade ]  Sword
+  A swing also throws an icy bolt for 14 to 17 damage, a little under twice a
+  second. It slows normal monsters to less than half speed for 2.5 seconds.
+  Bosses are not slowed.
+    - Damage: 20 to 22, every 0.3 s
+    - From: Loot chests: wooden, iron; Traveling Merchant: 110 coins (some
+      visits)
+
+[ Lunar Blade ]  Sword
+  The strongest blade per hit. A swing also throws an icy bolt like the one of
+  the Frost Blade, which slows normal monsters.
+    - Addon: To the Moon and Back!: only in worlds made with it
+    - Damage: 25 to 27, every 0.28 s
+    - Craft: 18 Moonstone, 12 Stardust, 6 Iron Ore. At a workbench
+    - Also from: The Dungeon Chest in the moon base
+
+
+RANGED, MAGIC AND SPECIAL WEAPONS
+---------------------------------
+
+[ Wooden Bow ]  Bow
+  Uses arrows. Aim with the mouse and hold the button to keep firing. Arrows
+  drop over distance, so aim a little high.
+    - Damage: 10 to 12, every 0.45 s
+    - Craft: 10 Wood. At a workbench
+    - Also from: Loot chests: wooden
+
+[ Arrow ]  Ammo
+  Ammunition for the Wooden Bow. Each shot uses one up.
+    - Craft: 1 Wood, 1 Stone (makes 8); or 1 Wood, 1 Gel (makes 8). Anywhere
+    - Also from: Loot chests: wooden, iron; Miner Skeleton: 25 for 6 coins
+
+[ Shuriken ]  Thrown
+  Thrown quickly, and flies flat before dropping. Does far more damage per
+  second than the bow. Used up when thrown.
+    - Damage: 11 to 13, every 0.2 s
+    - Craft: 2 Iron Ore (makes 8). Anywhere
+    - Also from: Loot chests: wooden, iron, spider den
+
+[ Bomb ]  Thrown
+  Explodes 2 seconds after you throw it; aim further away to throw harder. Does
+  45 damage to enemies within 4 tiles and 30 to you within 3.5, and breaks
+  blocks about 3 tiles around. The broken blocks go to your inventory. Chests,
+  bedrock and Dungeon Brick survive.
+    - From: Loot chests: wooden, iron, mineshaft; Miner Skeleton: 5 for 15 coins
+
+[ Rubber Fist ]  Fist
+  A stretching punch that reaches 8 tiles, snaps back and shoves enemies away.
+  No ammo and no mana.
+    - Damage: 20 to 23, every 0.46 s
+    - Craft: 6 Rubber, 2 Iron Ore. At a workbench
+    - Also from: Loot chests: iron, spider den, mineshaft
+    - Used in: Gear 2 Rubber Fist
+
+[ Gear 2 Rubber Fist ]  Fist
+  The upgraded fist, locked until a boss has been beaten: faster, nearly 13
+  tiles of reach, and each punch can hit up to 3 enemies. One of the strongest
+  weapons that needs no ammo or mana.
+    - Damage: 28 to 31, every 0.32 s
+    - Craft: 1 Rubber Fist, 12 Iron Ore, 4 Gel; or 1 Rubber Fist, 12 Iron Ore, 4
+      Bone. At a workbench, once any boss has been beaten in the world
+
+[ Wand of Sparking ]  Magic
+  Shoots sparks that fall and bounce up to 3 times, which is good for filling a
+  tunnel.
+    - Damage: 9 to 11, every 0.28 s
+    - Mana: 5
+    - From: Loot chests: iron, spider den; Traveling Merchant: 60 coins
+
+[ Rasengan ]  Magic
+  A spinning sphere held in front of you for half a second. It hits everything
+  it touches about 6 times, then bursts and throws enemies away. A target that
+  stays inside for the whole cast takes about 110 damage. Very short range.
+    - Damage: 16 to 19 per hit
+    - Mana: 20
+    - From: Loot chests: dungeon
+
+[ Optic Staff ]  Magic
+  A fast, straight laser that reaches about 29 tiles and goes through up to 5
+  enemies.
+    - Damage: 33 to 39, every 0.32 s
+    - Mana: 5
+    - From: Dropped by the Watcher Eye
+
+
+ARMOR
+-----
+
+[ Wood Armor ]  Armor
+  Cheap protection for the first nights.
+    - Defense: 2
+    - Craft: 30 Wood. At a workbench
+
+[ Iron Armor ]  Armor
+  Takes a big bite out of damage from common monsters.
+    - Defense: 6
+    - Craft: 5 Wood, 20 Iron Ore. At a workbench
+
+[ Ninja Armor ]  Armor
+  Between Iron and Shadow for defense, but the fastest set: you run 25% faster
+  and jump a little higher.
+    - Addon: The Shinobi Way: only in worlds made with it
+    - Defense: 8
+    - Craft: 25 Iron Ore. At a workbench
+    - Also from: Dropped by the Slime King half the time
+
+[ Space Suit ]  Armor
+  You never run out of air, on the Moon or under water. Nearly as tough as
+  Shadow Armor.
+    - Addon: To the Moon and Back!: only in worlds made with it
+    - Defense: 9
+    - Craft: 8 Cloth, 15 Iron Ore, 6 Rubber. At a workbench
+
+[ Shadow Armor ]  Armor
+  The best armor. You also run 15% faster and jump about a tile higher.
+    - Defense: 10
+    - Craft: 12 Bone, 15 Iron Ore, 4 Lens. At a workbench
+    - Also from: Loot chests: dungeon
+    - Used in: Pilot Helmet
+
+
+ACCESSORIES
+-----------
+
+Worn in the Accessory Slot, one at a time.
+
+[ Pilot Helmet ]  Accessory
+  Doubles your running speed while worn. The Shadow Armor is used up, so make a
+  second set if you want both.
+    - Craft: 1 Shadow Armor, 2 Lens, 6 Dungeon Brick. At a workbench
+
+[ Cloud Boots ]  Accessory
+  You jump 1.2 times as high, and can jump once more in mid-air.
+    - Craft: 6 Rubber, 20 Cloud Block. At a workbench
+    - Also from: Loot chests: cloud
+
+[ Yuri's Pen ]  Accessory
+  "Seems a bit sticky, oh well." Saves you once from a killing blow: you stay
+  put with 50 health and a 6 second Frenzy. It then needs 5 minutes to recover.
+    - From: Loot chests: dungeon, spider den
+    - Used in: Yuri's Knife
+
+[ Amulet of Sparking ]  Accessory
+  Raises your maximum mana by 50, from 40 to 90. That is four Rasengans in a row
+  instead of two.
+    - Mana: 50
+    - From: Traveling Merchant, only at the Wizard Tower: 75 coins
+
+[ Monika's Ribbon ]  Accessory
+  A white bow. Raises maximum health from 100 to 150 and maximum mana from 40 to
+  90 while worn.
+    - Addon: DDLC+: only in worlds made with it
+    - Mana: 50
+    - Craft: 15 Cloth. At a workbench
+
+[ Moon Boots ]  Accessory
+  You jump 1.6 times as high and float down. Works everywhere, not only on the
+  Moon.
+    - Addon: To the Moon and Back!: only in worlds made with it
+    - Craft: 14 Moonstone, 8 Stardust. At a workbench
+
+
+POTIONS, TOOLS AND BOSS ITEMS
+-----------------------------
+
+[ Healing Potion ]  Potion
+  Heals 50 health, with a 20 second cooldown. Press H at any time.
+    - Craft: 3 Gel, 1 Sand. Anywhere
+    - Also from: Both bosses; Loot chests: wooden, iron, dungeon, spider den,
+      cloud, Wizard Tower, mineshaft; Traveling Merchant: 2 for 12 coins
+
+[ Teleport Potion ]  Potion
+  Takes you back to your bed, or the world spawn if you have none, at once.
+  Press T, or select it and click. Nothing can hurt you for a second after you
+  arrive.
+    - Craft: 2 Sand, 3 Gel, 1 Lens. Anywhere
+    - Also from: Loot chests: wooden, iron, dungeon, spider den, cloud, Wizard
+      Tower, mineshaft
+
+[ Grappling Hook ]  Tool
+  Fires a hook up to 20 tiles at the cursor, catches on any solid block and
+  pulls you there. Press Q, or select it and click. It does not catch on trees
+  or platforms.
+    - Craft: 6 Iron Ore, 2 Wood. At a workbench
+    - Also from: Loot chests: wooden, iron, spider den, mineshaft
+
+[ Hanging Rope ]  Tool
+  Throw it at a merchant or another player within 9 tiles to stun them and send
+  them back to their spawn point. It does no damage. One use.
+    - Addon: DDLC+: only in worlds made with it
+    - Craft: 15 Rope. Anywhere
+
+[ Summoning Scroll ]  Magic
+  Right click to call an ally from the enemies and bosses beaten in this world.
+  Never used up.
+    - Addon: The Shinobi Way: only in worlds made with it
+    - Craft: 15 Cloth. At a workbench
+
+[ Slime Crown ]  Boss item
+  Use it to call the Slime King. Returned if you lose.
+    - Craft: 20 Gel, 5 Iron Ore. At a workbench
+
+[ Suspicious Eye ]  Boss item
+  Use it at night to call the Watcher Eye. Returned if you lose or run out of
+  night.
+    - Craft: 6 Lens, 3 Iron Ore; or 6 Lens, 10 Gel. At a workbench
+
+[ Royal Gel ]  Trinket
+  Works just by being in your inventory: slimes ignore you and cannot hurt you.
+  That includes the small ones in later Slime King fights, but not the King
+  himself.
+    - From: Dropped by the Slime King
+
+[ Slime Trophy ]  Decoration
+  A decoration for your wall.
+    - From: Dropped by the Slime King every time
+
+
+WATER AND FISHING
+-----------------
+
+[ Fishing Rod ]  Tool
+  Click on water to cast, and click again when the float is pulled under. See
+  Fishing.
+    - Craft: 8 Wood, 1 Cloth. At a workbench
+
+[ Bass ]  Food
+  Eat it raw for 12 health, or cook it. 8 seconds until you can heal again.
+    - From: Fishing on the surface
+    - Used in: Cooked Fish
+
+[ Trout ]  Food
+  Eat it raw for 18 health, or cook it. 8 seconds until you can heal again.
+    - From: Fishing anywhere
+    - Used in: Cooked Fish
+
+[ Glow Eel ]  Food
+  Gives 20 health and 50 mana. 10 seconds until you can heal again.
+    - Gives mana: 50
+    - From: Fishing, mostly at night or underground
+
+[ Cooked Fish ]  Food
+  Heals 40 health with a 12 second wait, against 50 and 20 seconds for a potion.
+    - Craft: 1 Bass, 1 Coal; or 1 Trout, 1 Coal. Anywhere
+
+[ Golden Carp ]  Crate
+  Too pretty to eat. Right click to trade it for 35 to 70 coins.
+    - From: Fishing, about 3% of catches
+
+[ Wooden Crate ]  Crate
+  Right click to open it. See Fishing crates.
+    - From: Fishing
+
+[ Iron Crate ]  Crate
+  Right click to open it. Better things than in a wooden one.
+    - From: Fishing, more often underground
+
+[ Old Boot ]  Material
+  Somebody is missing this. Two of them make a Rubber.
+    - From: Fishing
+    - Used in: Rubber
+
+[ Bucket ]  Tool
+  Right click water to pick up one block of it.
+    - Craft: 4 Iron Ore. At a workbench
+
+[ Water Bucket ]  Block
+  Right click to pour out one block of water. You keep the bucket.
+    - From: Filling a Bucket
+
+
+MATERIALS AND MONEY
+-------------------
+
+[ Gel ]  Material
+  Sticky stuff for torches, potions, rubber and the Slime Crown.
+    - From: All slimes and the Slime King; Loot chests: wooden, dungeon
+    - Used in: Torch, Healing Potion, Arrow, Rubber, Teleport Potion, Gear 2
+      Rubber Fist, Slime Crown, Suspicious Eye
+
+[ Bone ]  Material
+  Needed for Shadow Armor. Also works instead of gel in the Gear 2 fist.
+    - From: Skeletons and dungeon guards; Loot chests: dungeon
+    - Used in: Gear 2 Rubber Fist, Shadow Armor
+
+[ Lens ]  Material
+  Needed for the Suspicious Eye, Shadow Armor and Teleport Potions.
+    - From: Night Eyes and the Watcher Eye; Loot chests: iron, dungeon, spider
+      den, Wizard Tower
+    - Used in: Teleport Potion, Shadow Armor, Pilot Helmet, Rocket, Suspicious
+      Eye
+
+[ Rubber ]  Material
+  Stretchy material for the Rubber Fist.
+    - Craft: 4 Wood, 2 Gel (makes 2); or 2 Old Boot. Anywhere
+    - Also from: Loot chests: wooden, iron, dungeon, cloud
+    - Used in: Rubber Fist, Cloud Boots, Rocket, Space Suit
+
+[ Cloth ]  Material
+  Woven from spiderwebs. Needed for beds, and for several addon items.
+    - Craft: 3 Spiderweb. Anywhere
+    - Also from: Loot chests: spider den
+    - Used in: Rope, Fishing Rod, Bed, Pet House, Monika's Ribbon, Summoning
+      Scroll, Space Suit
+
+[ Rope ]  Material
+  Fifteen of these make a Hanging Rope.
+    - Addon: DDLC+: only in worlds made with it
+    - Craft: 1 Cloth (makes 3); or 6 Leaves (makes 2). Anywhere
+    - Also from: About 70% of all chests
+    - Used in: Hanging Rope
+
+[ Coin ]  Money
+  Money for the two merchants, and for the Piggy Bank.
+    - From: Most monsters and both bosses; Loot chests: wooden, iron, dungeon,
+      spider den, cloud, Wizard Tower, mineshaft
+
+[ Stardust ]  Material
+  Glittering dust, needed for the Moon Boots and the Lunar Blade.
+    - Addon: To the Moon and Back!: only in worlds made with it
+    - From: Drifters, Moon Crawlers and chests on the Moon
+    - Used in: Moon Boots, Lunar Blade
+
+
+BLOCKS AND ORE
+--------------
+
+[ Dirt ]  Block
+  Easy to dig and good for quick walls and bridges. Grass also gives dirt.
+    - From: Dug near the surface
+
+[ Stone ]  Block
+  A sturdy building block and the second crafting tier.
+    - From: Mined almost everywhere below the dirt
+    - Used in: Arrow, Wooden Chest, Stone Wall, Stone Pickaxe, Stone Sword
+
+[ Wood ]  Block
+  Placed as wooden planks. You get the wood back when you break them.
+    - From: Cut from trees
+    - Used in: Torch, Wood Platform, Workbench, Arrow, Rubber, Fishing Rod,
+      Wooden Door, Bed, Pet House, Wooden Chest, Jukebox, Mine Rail, Wood Wall,
+      Wooden Bow, Wood Pickaxe, Wood Sword, Stone Pickaxe, Stone Sword, Iron
+      Pickaxe, Iron Sword, Grappling Hook, Wood Armor, Iron Armor
+
+[ Sand ]  Block
+  Needed for both potions. Unlike in some games, it does not fall.
+    - From: Sand patches
+    - Used in: Healing Potion, Teleport Potion
+
+[ Leaves ]  Block
+  Decoration. You can walk through them.
+    - From: Cutting down trees
+    - Used in: Rope
+
+[ Coal ]  Block
+  Makes torches. Can also be placed as a block.
+    - From: Mined 4 to 90 tiles down with any pickaxe; Loot chests: mineshaft
+    - Used in: Torch, Cooked Fish, Rocket
+
+[ Iron Ore ]  Block
+  The most important material in the game. Used as it is; there is no smelting.
+    - From: Mined 28 tiles down and below with a stone pickaxe or better, and
+      the Slime King; Loot chests: wooden, iron, dungeon, spider den, mineshaft
+    - Used in: Shuriken, Bucket, Piggy Bank, Jukebox, Mine Rail, Iron Pickaxe,
+      Iron Sword, Kunai, Grappling Hook, Rubber Fist, Gear 2 Rubber Fist, Iron
+      Armor, Shadow Armor, Yuri's Knife, Ninja Armor, Rocket, Space Suit, Lunar
+      Blade, Slime Crown, Suspicious Eye
+
+[ Cloud Block ]  Block
+  A light building block that softens long drops with a small bounce.
+    - From: Dug from clouds; Loot chests: cloud
+    - Used in: Cloud Boots
+
+[ Spiderweb ]  Block
+  Slows anyone who walks through it. Can be placed again as a trap or
+  decoration.
+    - From: Cut in spider dens, and dropped by Spiders; Loot chests: spider den
+    - Used in: Cloth
+
+[ Sapling ]  Block
+  Plant it on dirt or grass and it grows into a tree.
+    - From: Cutting down trees; Loot chests: Wizard Tower
+
+[ Red Brick ]  Block
+  A decorative building block.
+    - From: The roof of the Wizard Tower; Traveling Merchant: 25 for 10 coins
+
+[ Tower Brick ]  Block
+  Purple building brick.
+    - From: Mined from the Wizard Tower with any pickaxe
+
+[ Dungeon Brick ]  Block
+  Very tough blue brick that bombs cannot break.
+    - From: Mined from the Dungeon with an iron or bone pickaxe
+    - Used in: Pilot Helmet
+
+[ Moon Dust ]  Block
+  Soft grey ground. As easy to dig as dirt.
+    - Addon: To the Moon and Back!: only in worlds made with it
+    - From: The surface of the Moon
+
+[ Moon Rock ]  Block
+  The stone of the Moon. Any pickaxe will do.
+    - Addon: To the Moon and Back!: only in worlds made with it
+    - From: Mined on the Moon
+    - Used in: Moon Panel
+
+[ Moonstone ]  Block
+  A glowing crystal. Needs a stone pickaxe or better.
+    - Addon: To the Moon and Back!: only in worlds made with it
+    - From: Mined in the caves of the Moon
+    - Used in: Moon Panel, Moon Boots, Lunar Blade
+
+[ Moon Panel ]  Block
+  A clean white building block.
+    - Addon: To the Moon and Back!: only in worlds made with it
+    - Craft: 8 Moon Rock, 1 Moonstone (makes 8). At a workbench
+    - Used in: Hull Wall
+
+
+FURNITURE AND WALLS
+-------------------
+
+[ Torch ]  Furniture
+  Your basic light, placed or held in your hand. You start with 10.
+    - Craft: 1 Wood, 1 Gel (makes 6); or 1 Wood, 1 Coal (makes 6). Anywhere
+    - Also from: Loot chests: wooden, Wizard Tower, mineshaft; Miner Skeleton:
+      12 for 4 coins
+
+[ Lantern ]  Furniture
+  Slightly brighter than a torch. It can be placed against any block or wall,
+  including a ceiling.
+    - From: Two hang in the dungeon treasure room, and three in the Wizard
+      Tower; Traveling Merchant: 10 coins
+
+[ Wood Platform ]  Furniture
+  Jump up through it, stand on it, press S to drop down.
+    - Craft: 1 Wood (makes 2). Anywhere
+
+[ Workbench ]  Furniture
+  Unlocks most recipes while you stand near it. You can stand on it too.
+    - Craft: 10 Wood. Anywhere
+
+[ Wooden Door ]  Furniture
+  Two tiles tall. No monster can open it. Press F or right click to open and
+  close.
+    - Craft: 6 Wood. At a workbench
+
+[ Bed ]  Furniture
+  Two tiles wide. Use it to set your spawn point.
+    - Craft: 5 Wood, 3 Cloth. At a workbench
+    - Used in: Pet House
+
+[ Wooden Chest ]  Furniture
+  Holds 24 different kinds of item in stacks of any size. "Store all" keeps your
+  hotbar and gear on you.
+    - Craft: 8 Wood, 2 Stone. At a workbench
+    - Also from: Found in caves; empty one and break it to take it
+
+[ Iron Chest ]  Furniture
+  Holds as much as a wooden one. Cannot be crafted.
+    - From: Found deep underground; empty one and break it to take it
+
+[ Dungeon Chest ]  Furniture
+  The treasure at the end of the dungeon. You can take the empty chest home.
+    - From: The Dungeon, one per world
+
+[ Piggy Bank ]  Furniture
+  Put coins in to save them for the Workshop, shared by all your worlds. They
+  cannot be taken out again. Break it to move it.
+    - Craft: 8 Iron Ore. At a workbench
+
+[ Pet House ]  Furniture
+  A home for your pets. While one stands in a world, pets below bond level 3 can
+  come there too. Use it to see your pet's bond. More on bond levels.
+    - Craft: 1 Bed, 2 Cloth, 10 Wood. At a workbench
+
+[ Jukebox ]  Furniture
+  Plays any of the themes you have found to everyone nearby: one on repeat, one
+  once, or all of them in turn. See The Jukebox.
+    - Craft: 12 Wood, 4 Iron Ore. At a workbench
+
+[ Mine Rail ]  Block
+  A decorative track. You walk straight through it.
+    - Craft: 1 Iron Ore, 1 Wood (makes 6). At a workbench
+    - Also from: Mined from mineshafts with any tool; Loot chests: mineshaft
+
+[ Rocket ]  Furniture
+  Takes you, and everyone in the room, to the Moon. Needs open sky and 5 coal a
+  launch.
+    - Addon: To the Moon and Back!: only in worlds made with it
+    - Craft: 30 Iron Ore, 8 Rubber, 2 Lens, 10 Coal. At a workbench
+
+[ Wood Wall ]  Wall
+  Background wall. Stops monsters appearing in front of it.
+    - Craft: 1 Wood (makes 4). At a workbench
+
+[ Stone Wall ]  Wall
+  Background wall. Works the same as Wood Wall.
+    - Craft: 1 Stone (makes 4). At a workbench
+
+[ Tower Wall ]  Wall
+  Purple background wall from the tower.
+    - From: Taken down in the Wizard Tower while holding any wall item
+
+[ Dungeon Wall ]  Wall
+  Blue background wall. It keeps monsters from appearing underground, but not on
+  the surface, so use Wood or Stone Wall for a house.
+    - From: Taken down in the Dungeon while holding any wall item
+
+[ Hull Wall ]  Wall
+  Background wall. Stops monsters appearing, and holds the air in on the Moon.
+    - Addon: To the Moon and Back!: only in worlds made with it
+    - Craft: 1 Moon Panel (makes 4). At a workbench
+
+
+================================================================================
+14. ALL RECIPES
+================================================================================
+
+A name in brackets means the recipe only exists in worlds made with that addon.
+
+
+CRAFT ANYWHERE
+--------------
+
+  Makes                 Needs
+  --------------------  ---------------------
+  Torch x6              1 Wood, 1 Gel
+  Torch x6              1 Wood, 1 Coal
+  Wood Platform x2      1 Wood
+  Workbench             10 Wood
+  Healing Potion        3 Gel, 1 Sand
+  Arrow x8              1 Wood, 1 Stone
+  Arrow x8              1 Wood, 1 Gel
+  Shuriken x8           2 Iron Ore
+  Rubber x2             4 Wood, 2 Gel
+  Teleport Potion       2 Sand, 3 Gel, 1 Lens
+  Cloth                 3 Spiderweb
+  Rope x3 (DDLC+)       1 Cloth
+  Rope x2 (DDLC+)       6 Leaves
+  Hanging Rope (DDLC+)  15 Rope
+  Cooked Fish           1 Bass, 1 Coal
+  Cooked Fish           1 Trout, 1 Coal
+  Rubber                2 Old Boot
+
+
+AT A WORKBENCH
+--------------
+
+  Makes                                  Needs
+  -------------------------------------  ---------------------------------------
+  Fishing Rod                            8 Wood, 1 Cloth
+
+  Bucket                                 4 Iron Ore
+
+  Wooden Door                            6 Wood
+
+  Bed                                    5 Wood, 3 Cloth
+
+  Pet House                              1 Bed, 2 Cloth, 10 Wood
+
+  Wooden Chest                           8 Wood, 2 Stone
+
+  Piggy Bank                             8 Iron Ore
+
+  Jukebox                                12 Wood, 4 Iron Ore
+
+  Mine Rail x6                           1 Iron Ore, 1 Wood
+
+  Wood Wall x4                           1 Wood
+
+  Stone Wall x4                          1 Stone
+
+  Wooden Bow                             10 Wood
+
+  Wood Pickaxe                           8 Wood
+
+  Wood Sword                             7 Wood
+
+  Stone Pickaxe                          3 Wood, 12 Stone
+
+  Stone Sword                            2 Wood, 10 Stone
+
+  Iron Pickaxe                           3 Wood, 12 Iron Ore
+
+  Iron Sword                             2 Wood, 10 Iron Ore
+
+  Kunai                                  6 Iron Ore
+
+  Grappling Hook                         6 Iron Ore, 2 Wood
+
+  Rubber Fist                            6 Rubber, 2 Iron Ore
+
+  Gear 2 Rubber Fist                     1 Rubber Fist, 12 Iron Ore, 4 Gel
+                                         (after a boss has been beaten)
+
+  Gear 2 Rubber Fist                     1 Rubber Fist, 12 Iron Ore, 4 Bone
+                                         (after a boss has been beaten)
+
+  Wood Armor                             30 Wood
+
+  Iron Armor                             5 Wood, 20 Iron Ore
+
+  Shadow Armor                           12 Bone, 15 Iron Ore, 4 Lens
+
+  Pilot Helmet                           1 Shadow Armor, 2 Lens, 6 Dungeon Brick
+
+  Cloud Boots                            6 Rubber, 20 Cloud Block
+
+  Monika's Ribbon (DDLC+)                15 Cloth
+
+  Yuri's Knife (DDLC+)                   12 Iron Ore, 1 Yuri's Pen
+
+  Ninja Armor (The Shinobi Way)          25 Iron Ore
+
+  Summoning Scroll (The Shinobi Way)     15 Cloth
+
+  Rocket (To the Moon and Back!)         30 Iron Ore, 8 Rubber, 2 Lens, 10 Coal
+
+  Space Suit (To the Moon and Back!)     8 Cloth, 15 Iron Ore, 6 Rubber
+
+  Moon Panel x8 (To the Moon and Back!)  8 Moon Rock, 1 Moonstone
+
+  Hull Wall x4 (To the Moon and Back!)   1 Moon Panel
+
+  Moon Boots (To the Moon and Back!)     14 Moonstone, 8 Stardust
+
+  Lunar Blade (To the Moon and Back!)    18 Moonstone, 12 Stardust, 6 Iron Ore
+
+  Slime Crown                            20 Gel, 5 Iron Ore
+
+  Suspicious Eye                         6 Lens, 3 Iron Ore
+
+  Suspicious Eye                         6 Lens, 10 Gel
+
+
+================================================================================
+15. LOOT TABLES
+================================================================================
+
+Each line is rolled separately, so one chest can hold several of these.
+
+
+WOODEN LOOT CHEST
+-----------------
+
+  Item                                                          Chance  Amount
+  ------------------------------------------------------------  ------  --------
+  Coin                                                          Always  12 to 45
+
+  Healing Potion                                                60%     1 to 3
+
+  Teleport Potion                                               30%     1 to 2
+
+  Shuriken                                                      50%     10 to 24
+
+  Arrow                                                         60%     15 to 40
+
+  Rubber                                                        40%     2 to 5
+
+  Iron Ore                                                      45%     4 to 12
+
+  Torch                                                         50%     6 to 14
+
+  Gel                                                           30%     4 to 10
+
+  Bomb                                                          20%     2 to 5
+
+  One of: Starfury, Frost Blade, Kunai, Wooden Bow, Grappling   20%     1
+  Hook
+
+
+IRON LOOT CHEST
+---------------
+
+  Item                                                          Chance  Amount
+  ------------------------------------------------------------  ------  --------
+  Coin                                                          Always  35 to 90
+
+  Healing Potion                                                80%     2 to 4
+
+  Teleport Potion                                               50%     1 to 3
+
+  Shuriken                                                      65%     20 to 40
+
+  Arrow                                                         60%     25 to 50
+
+  Rubber                                                        50%     3 to 8
+
+  Iron Ore                                                      70%     8 to 18
+
+  Bomb                                                          35%     3 to 8
+
+  Lens                                                          25%     1 to 2
+
+  One of: Starfury, Frost Blade, Kunai, Rubber Fist, Grappling  65%     1
+  Hook, Wand of Sparking
+
+
+DUNGEON CHEST
+-------------
+
+  Item             Chance  Amount
+  ---------------  ------  ----------
+  Rasengan         Always  1
+  Coin             Always  120 to 200
+  Healing Potion   Always  3 to 5
+  Teleport Potion  Always  2 to 4
+  Iron Ore         Always  14 to 22
+  Bone             Always  8 to 14
+  Rubber           Always  6 to 8
+  Gel              Always  6 to 10
+  Lens             Always  2 to 4
+  Shadow Armor     50%     1
+  Yuri's Pen       35%     1
+
+
+SPIDER DEN CHEST
+----------------
+
+  Item                                                          Chance  Amount
+  ------------------------------------------------------------  ------  --------
+  Coin                                                          Always  40 to 90
+  Spiderweb                                                     Always  6 to 12
+  Healing Potion                                                70%     1 to 3
+  Teleport Potion                                               50%     1 to 2
+  Cloth                                                         40%     2 to 4
+  Iron Ore                                                      50%     8 to 16
+  Shuriken                                                      50%     15 to 30
+  Lens                                                          35%     1 to 2
+  Yuri's Pen                                                    20%     1
+  One of: Kunai, Rubber Fist, Grappling Hook, Wand of Sparking  35%     1
+
+
+CLOUD CHEST
+-----------
+
+  Item             Chance  Amount
+  ---------------  ------  --------
+  Coin             Always  25 to 70
+  Cloud Block      Always  10 to 20
+  Teleport Potion  60%     1 to 2
+  Healing Potion   60%     1 to 3
+  Rubber           50%     2 to 5
+  Cloud Boots      35%     1
+  Starfury         15%     1
+
+
+WIZARD TOWER CHEST
+------------------
+
+  Item             Chance  Amount
+  ---------------  ------  --------
+  Coin             Always  30 to 60
+  Teleport Potion  Always  1 to 2
+  Healing Potion   80%     1 to 3
+  Lens             60%     1 to 2
+  Sapling          50%     2 to 4
+  Torch            40%     8 to 16
+
+
+MINESHAFT CHEST
+---------------
+
+  Item                                                      Chance  Amount
+  --------------------------------------------------------  ------  --------
+  Coin                                                      Always  30 to 75
+  Iron Ore                                                  Always  8 to 18
+  Coal                                                      80%     6 to 14
+  Mine Rail                                                 70%     8 to 20
+  Torch                                                     70%     6 to 14
+  Healing Potion                                            60%     1 to 3
+  Bomb                                                      40%     3 to 7
+  Teleport Potion                                           30%     1 to 2
+  One of: Iron Pickaxe, Grappling Hook, Kunai, Rubber Fist  25%     1
+
+In worlds made with DDLC+, every chest above also has a 70% chance of 3 to 8
+Rope.
+
+The Dungeon Chest has much of what the Gear 2 Rubber Fist and Shadow Armor need,
+and half the time it has the finished armor.
+
+
+FISHING CRATES
+--------------
+
+  Crate         Always          Plus
+  ------------  --------------  ------------------------------------------------
+  Wooden Crate  8 to 20 coins   Two of: 8 to 16 wood, 5 to 9 torches, 10 to 20
+                                arrows, 2 to 5 iron, a Healing Potion, 1 to 3
+                                cloth, 1 to 3 bombs, 1 to 3 rubber
+
+  Iron Crate    25 to 60 coins  Three of: 6 to 12 iron, 1 to 3 Healing Potions,
+                                1 to 3 lenses, 2 to 5 bones, 1 or 2 Teleport
+                                Potions, 12 to 25 shurikens, 6 to 12 Cloud
+                                Blocks. 6% also hold an Amulet of Sparking
+
+
+CHESTS ON THE MOON
+------------------
+
+  Where                       What is in it
+  --------------------------  --------------------------------------------------
+  First hut                   40 to 90 coins, 4 to 8 Moonstone, 3 Healing
+                              Potions, 12 torches
+
+  Second hut                  40 to 90 coins, 3 to 6 Stardust, 8 to 16 iron, 2
+                              Teleport Potions
+
+  Moon base, Dungeon Chest    Lunar Blade, 140 to 220 coins, 14 to 22 Moonstone,
+                              10 to 16 Stardust, 5 Healing Potions
+
+  Moon base, Iron Chest       60 Moon Panel, 4 lanterns, 8 rubber, 20 coal
+
+  Supply chests in the caves  20 to 50 coins, 2 to 6 Moonstone, 1 to 4 Stardust,
+                              5 to 10 torches
+
+
+WHERE TO FARM EACH MATERIAL
+---------------------------
+
+  Material     Best source
+  -----------  -----------------------------------------------------------------
+  Gel          Red Slimes at night, or the Slime King
+
+  Iron Ore     Mining 28 tiles down and below, iron and mineshaft chests, the
+               Slime King
+
+  Lens         Night Eyes
+
+  Bone         Dungeon guards, which keep coming back
+
+  Coin         Chests first, then Skeletons and bosses
+
+  Sand         Surface sand patches only
+
+  Spiderweb    Cutting webs in a spider den
+
+  Cloud Block  Digging up clouds, or cloud chests
+
+  Cloth        Craft it from the webs of a spider den
+
+  Rubber       Craft it from wood and gel or from two Old Boots, or find it in
+               chests
+
+  Moonstone    Caves on the Moon, 12 or more tiles down
+
+  Stardust     Drifters on the Moon
+
+
+================================================================================
+16. DIFFICULTY AND CHEATS
+================================================================================
+
+                    Classic      Expert           Hardcore
+  ----------------  -----------  ---------------  --------------------
+  Monster health    Normal       1.8 times        Normal
+  Monster damage    Normal       1.6 times        Normal
+  Monster speed     Normal       1.25 times       Normal
+  Monsters at once  Normal       1.5 times        Normal
+  Gel per slime     1 to 3       One more         1 to 3
+  Coal and iron     1 per block  35% chance of 2  1 per block
+  When you die      Respawn      Respawn          The world is deleted
+
+
+CHEAT WORLDS
+------------
+
+Tick Enable cheats when you create a world, then press F2 or ~. The panel has:
+
+  * God Mode: nothing can hurt you.
+  * Noclip / Fly: move through blocks with the movement keys. Hold Shift to go
+    faster.
+  * Instant Mine: any block except bedrock breaks at once, whatever you hold.
+  * Set Day (8 AM), Set Night (10 PM) and Clear All Enemies.
+  * Spawn any monster, boss or merchant next to you. A Watcher Eye spawned this
+    way stays after dawn.
+  * Items: click to add any item. Gear comes one at a time, coins in hundreds,
+    potions, bombs, boss items and chests in tens, everything else in fifties.
+
+Cheat worlds are marked [CHEATS] and cannot be turned into normal ones. The
+toggles switch off each time you load the world.
+
+Because everything is free there, a cheat world cannot pay coins into the Piggy
+Bank, and nothing you do in it counts for achievements or pets.
+
+
+================================================================================
+17. MULTIPLAYER
+================================================================================
+
+HOSTING AND JOINING
+-------------------
+
+  1. The host opens Multiplayer on the title screen and picks one of their
+     worlds or makes a new one. In a running world, use Host this world in the
+     pause menu.
+  2. A 5-character room code appears. Send it to up to 3 friends.
+  3. They open Multiplayer, type the code and press Join World. No accounts are
+     needed.
+
+
+WHAT IS SHARED
+--------------
+
+  Shared by everyone                      Separate for each player
+  --------------------------------------  --------------------------------------
+  Blocks, walls, doors and the time of    Inventory, hotbar, armor and accessory
+  day
+
+  Chests and what is in them              Health and mana
+
+  Monsters, bosses and merchants          Boss loot: everyone gets their own
+
+  The world's addons                      Piggy Bank balance and Workshop
+
+  Enemies defeated, for the Summoning     Your ally: one each
+  Scroll
+
+  Jukeboxes and what they play            Your pet, and the themes you have
+                                          found
+
+  Water, and trips to the Moon: everyone  Fishing lines and what is on them
+  travels together
+
+  Beds, as furniture                      Which bed you respawn at, and your map
+
+  The dungeon: only one player can take   Coins
+  the Rasengan
+
+  * The host's browser runs the world and keeps the save. If the host leaves,
+    everyone is disconnected.
+  * The host's save remembers each guest's items, gear and bed by name, so
+    rejoin with the same name.
+  * The host should keep the game tab visible. Browsers slow down hidden tabs,
+    and the world slows down with them.
+  * Everyone must be on the same version. If joining says the room runs a
+    different one, refresh both pages.
+  * Ordinary monster loot goes straight to whoever lands the last hit, or whose
+    pet does.
+  * Everyone can bring their own pet and call their own 10 Tails. The others see
+    them, down to each attack and the turning of Mahoraga's wheel. Trials are
+    solo.
+
+
+FRIENDLY FIRE
+-------------
+
+Off by default. When the host turns it on in the pause menu, weapons, magic and
+bombs hurt other players. When it is off they pass through teammates, though
+your own bombs can still hurt you.
+
+
+HARDER WITH FRIENDS
+-------------------
+
+Each extra player raises the monster limit by half, the Slime King's health by
+50% and the Watcher Eye's by 60%. In a Hardcore world the host's death ends the
+world for everyone; a guest who dies is sent back to the title screen.
+
+
+================================================================================
+18. TIPS AND QUESTIONS
+================================================================================
+
+USEFUL TRICKS
+-------------
+
+  * Keep 2 Teleport Potions on you. Getting lost in a cave then costs nothing.
+  * Put a bed by the dungeon entrance or under your boss arena. Dying then costs
+    seconds instead of a long walk.
+  * Swap accessories for the job: Pilot Helmet to travel, Cloud Boots to dodge
+    slams and charges, Yuri's Pen when a fight looks bad.
+  * Plant two or three saplings near your house on day 1 and you will not have
+    to go far for wood again.
+  * Carry 10 to 20 platforms. They turn any shaft into a ladder.
+  * Dig sand early. It is the only potion ingredient you cannot farm.
+  * Starfury and the Frost Blade fire even when you swing at nothing, so they
+    work as ranged weapons.
+  * Frost Blade bolts slow a monster to less than half speed for 2.5 seconds.
+  * Two Rasengans empty your mana bar. Use both, then switch to something else
+    while it refills.
+  * A mineshaft is the safest place underground. Use one as a base for deep
+    digging.
+  * Use bombs on iron veins: one blast can clear a whole vein and you get the
+    ore.
+  * Fight bosses away from your house, and do not throw bombs near it.
+
+
+COMMON QUESTIONS
+----------------
+
+  Q: Why can't I break this?
+  A: You are probably holding a sword or a block. Select a pickaxe. Iron needs
+     stone or better, and Dungeon Brick needs iron or bone.
+
+  Q: Why is a recipe grey?
+  A: A material is missing (shown in red), you are too far from a workbench, or
+     you already own that item. Gear 2 also needs a boss beaten.
+
+  Q: Why does my accessory do nothing?
+  A: Only the one in the Accessory Slot works. Press E and click it.
+
+  Q: Why won't my sapling grow?
+  A: It takes up to 4 and a half minutes, and needs dirt or grass below and 6
+     free tiles above the ground.
+
+  Q: Where did the bats go?
+  A: They were removed. Spiders are the new cave pest, but only in their dens
+     and in mineshafts.
+
+  Q: Why does my armor do nothing?
+  A: Press E and click it. It has to be in the Armor Slot.
+
+  Q: Why won't the Suspicious Eye work?
+  A: It is not dark enough. Wait until about 7 PM.
+
+  Q: Why do monsters appear inside my house?
+  A: Some of the background is bare. Fill every tile with Wood Wall or Stone
+     Wall.
+
+  Q: Where are the dungeon, the Wizard Tower and the mineshaft?
+  A: Press Esc. The lines under PAUSED give the direction to all three.
+
+  Q: Why do I never see the merchant?
+  A: Stay on the surface between 8 AM and 3 PM. The game checks every 15
+     seconds, with a 30% chance each time, once a day at most.
+
+  Q: Can I have more than one world?
+  A: Yes, up to 30. Each has its own character. See Several worlds.
+
+  Q: I unlocked an addon. Why is it not in my world?
+  A: A world only has the addons that were on when it was made. Create a new one
+     with the addon switched on.
+
+  Q: Can I get coins back out of the Piggy Bank?
+  A: No. It only goes one way.
+
+  Q: Why won't the Piggy Bank take my coins?
+  A: The world has cheats. Its coins cannot be banked; use a world without
+     cheats.
+
+  Q: Why can't I fight Thragg yet?
+  A: The Pets menu shows what is missing. The Slime King and the Watcher Eye
+     must both be beaten, and cheat worlds do not count.
+
+  Q: Why did Mahoraga's wheel not turn?
+  A: It only turns when your health is below 20%, and 60 seconds must have
+     passed since the last time. The box in the bottom right corner counts down.
+
+  Q: Which trial should I start with?
+  A: Thragg, once both world bosses are beaten. Heian-Era Sukuna needs nothing,
+     but he is by far the hardest. Bring a ranged weapon, Shadow Armor and a pet
+     you already have.
+
+  Q: Why are the Pets locked?
+  A: The Pets menu costs 500 Piggy Bank coins, once. If it says pets are
+     disabled, the world was made that way.
+
+  Q: Why can't I fish here?
+  A: The water needs at least 14 connected blocks, and the float has to land in
+     it.
+
+  Q: I lost a key I need. How do I get it back?
+  A: Settings, Controls, Reset all keys to standard. Esc always works.
+
+  Q: How do I get home from the Moon?
+  A: Follow ROCKET in the top right corner and open the rocket twice. It needs
+     no fuel. A Teleport Potion only takes you to the landing site.
+
+  Q: Where did Sandbox go?
+  A: It is now called Experimental. Your worlds, links and bookmarks all still
+     work.
+
+  Q: Why is there no music?
+  A: Click or press a key once, then check Mute and Music Volume in Settings,
+     and the sound setting of the website.
+
+  Q: Does it work on a phone?
+  A: No. It needs a keyboard and mouse.
+
+  Q: Is there an ending?
+  A: Not as such. The trials are the hardest fights, and the achievements the
+     longest list.

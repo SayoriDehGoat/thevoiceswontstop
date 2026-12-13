@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex">
+<title>404</title>
+<!-- This page can be shown at any URL depth, so its links start with "/" instead of "./". -->
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #000; color: #e9e9e9; overflow: hidden; }
+  body {
+    display: grid; place-items: center; text-align: center;
+    min-height: 100vh; min-height: 100dvh;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-user-select: none; user-select: none;
+  }
+  .wrap { position: relative; z-index: 2; padding: 24px; }
+  .code {
+    margin: 0;
+    font-size: clamp(88px, 26vw, 240px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: #ededed;
+    text-shadow: -3px 0 rgba(255, 30, 60, 0.7), 3px 0 rgba(0, 229, 255, 0.55);
+    animation: flicker 6s infinite steps(1);
+  }
+  @keyframes flicker {
+    0%, 100% { text-shadow: -3px 0 rgba(255, 30, 60, 0.7), 3px 0 rgba(0, 229, 255, 0.55); opacity: 1; transform: none; }
+    41% { text-shadow: -10px 0 rgba(255, 30, 60, 0.85), 8px 0 rgba(0, 229, 255, 0.7); transform: translateX(3px) skewX(-4deg); }
+    42% { text-shadow: -3px 0 rgba(255, 30, 60, 0.7), 3px 0 rgba(0, 229, 255, 0.55); transform: none; }
+    77% { opacity: 0.55; }
+    78% { opacity: 1; }
+  }
+  .line { margin: 18px 0 0; color: #5c5c5c; font-size: clamp(14px, 3.6vw, 18px); letter-spacing: 0.08em; }
+  .back {
+    display: inline-block; margin-top: 34px;
+    color: #3a3a3a; text-decoration: none; font-size: 13px; letter-spacing: 0.2em; text-transform: lowercase;
+    transition: color 0.3s;
+  }
+  .back:hover, .back:focus-visible { color: #9a9a9a; outline: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .code { animation: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 class="code">404</h1>
+  <p class="line">this page isn&rsquo;t here. neither should you be.</p>
+  <a class="back" href="/">go back while you still can</a>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var REAL = document.title, AWAY = 'the voices won\u2019t stop\u2026';
+  document.addEventListener('visibilitychange', function () {
+    document.title = document.hidden ? AWAY : REAL;
+  });
+})();
+</script>
+</body>
+</html>

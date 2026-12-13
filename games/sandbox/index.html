@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0f">
+<meta name="robots" content="noindex, nofollow">
+<title>Experimental</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="game" aria-label="Experimental game"></canvas>
+<button type="button" id="hud-settings" title="Settings (O)" aria-label="Settings" hidden>&#9881;</button>
+<button type="button" id="hud-tails" title="10 Tails Summoning Jutsu (G)" hidden></button>
+<div id="ach-toast" role="status" aria-live="polite"></div>
+
+<!-- Title screen -->
+<div id="title" class="overlay show starry">
+  <div class="panel title-panel">
+    <h1 class="logo">EXPERIMENTAL</h1>
+    <p class="tag">Dig. Build. Survive the night.</p>
+    <div class="buttons">
+      <button id="btn-continue" type="button" class="primary" hidden>Continue<span id="continue-info" class="sub"></span></button>
+      <div class="pair">
+        <button id="btn-worlds" type="button" hidden>My Worlds<span id="worlds-info" class="sub"></span></button>
+        <button id="btn-create" type="button">New World<span class="sub">Size, rules, addons</span></button>
+      </div>
+      <button id="btn-mp" type="button">Multiplayer<span class="sub">Host or join with a room code</span></button>
+    </div>
+    <h2 class="group">COLLECTION</h2>
+    <div class="buttons four">
+      <button id="btn-workshop" type="button">Workshop</button>
+      <button id="btn-pets" type="button">Pets</button>
+      <button id="btn-beasts" type="button">Bestiary</button>
+      <button id="btn-ach" type="button">Achievements</button>
+    </div>
+    <h2 class="group">OPTIONS</h2>
+    <div class="buttons four small">
+      <button id="btn-settings" type="button">Settings</button>
+      <a id="btn-wiki" href="./encyclopedia/index.html">Encyclopedia</a>
+      <button id="btn-import" type="button">Upload World</button>
+      <a id="btn-library" href="../../hub.html">Library</a>
+      <button id="btn-exit" type="button" hidden>Quit to Desktop</button>
+      <input type="file" id="import-file" accept=".json,application/json" hidden aria-label="World file">
+    </div>
+    <p class="note" id="touch-note" hidden>This game needs a keyboard and mouse.</p>
+  </div>
+</div>
+
+<!-- Saved worlds -->
+<div id="worlds" class="overlay starry" role="dialog" aria-labelledby="worlds-title">
+  <div class="panel wide-panel">
+    <h1 id="worlds-title">MY WORLDS</h1>
+    <p class="note top" id="worlds-note">Every world has its own character: items, armor, bed and stats stay in that world.</p>
+    <div id="worlds-list" class="worlds"></div>
+    <p class="note" id="worlds-space"></p>
+    <div class="buttons">
+      <button id="worlds-new" type="button">Create New World</button>
+      <div class="pair">
+        <button id="worlds-import" type="button">Upload World</button>
+        <button id="worlds-back" type="button">Back</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Workshop: addons bought with Piggy Bank coins -->
+<div id="workshop" class="overlay starry" role="dialog" aria-labelledby="workshop-title">
+  <div class="panel wide-panel">
+    <h1 id="workshop-title">WORKSHOP</h1>
+    <p class="bank">Piggy Bank: <b id="bank-coins">0</b> coins</p>
+    <p class="note top">Craft a Piggy Bank from 8 Iron Ore, place it in any world and pay coins in. They are shared by all your worlds and buy addons here. Coins from worlds with cheats can't be paid in.</p>
+    <div id="addons" class="addons"></div>
+    <p class="warn info">An addon only works in worlds you <b>create while it is on</b>. Worlds you already have never change, and neither does a new one after you create it.</p>
+    <p class="note" id="workshop-world" hidden></p>
+    <div class="buttons"><button id="workshop-back" type="button">Back</button></div>
+  </div>
+</div>
+
+<!-- Pet Companions -->
+<div id="pets" class="overlay starry" role="dialog" aria-labelledby="pets-title">
+  <div class="panel wide-panel">
+    <h1 id="pets-title">PETS</h1>
+    <p class="bank">Piggy Bank: <b id="pets-coins">0</b> coins</p>
+    <p class="note top" id="pets-note"></p>
+    <div id="pets-unlock" class="addon unlock" hidden></div>
+    <div id="pets-list" class="addons"></div>
+    <div class="buttons"><button id="pets-back" type="button">Back</button></div>
+  </div>
+</div>
+
+<!-- Gear for a trial -->
+<div id="gear" class="overlay starry" role="dialog" aria-labelledby="gear-title">
+  <div class="panel wide-panel">
+    <h1 id="gear-title">TRIAL</h1>
+    <div id="gear-pic" class="faces"></div>
+    <p class="note top">Pick your gear. It is all lent for free, with 5 Healing Potions and a Grappling Hook. Nothing from your own world is used or lost.</p>
+    <h3>WEAPONS <span id="gear-count"></span></h3>
+    <div id="gear-weapons" class="gear"></div>
+    <h3>ARMOR</h3>
+    <div id="gear-armor" class="gear"></div>
+    <h3>ACCESSORY</h3>
+    <div id="gear-acc" class="gear"></div>
+    <p class="warn" id="gear-warn" role="status" hidden></p>
+    <div class="row">
+      <button type="button" id="gear-back">Back</button>
+      <button type="button" id="gear-go" class="primary">Enter the arena</button>
+    </div>
+  </div>
+</div>
+
+<!-- End of a trial -->
+<div id="trialend" class="overlay" role="dialog" aria-labelledby="trialend-title">
+  <div class="panel small-panel">
+    <h1 id="trialend-title">TRIAL WON</h1>
+    <div id="trialend-pic" class="faces"></div>
+    <p id="trialend-text"></p>
+    <div class="buttons">
+      <button id="trialend-equip" type="button" class="primary" hidden>Equip</button>
+      <button id="trialend-leave" type="button">Leave the arena</button>
+      <div class="pair">
+        <button id="trialend-again" type="button">Fight again</button>
+        <button id="trialend-gear" type="button">Change gear</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- First win against the duo: pick one of two rewards -->
+<div id="reward" class="overlay" role="dialog" aria-modal="true" aria-labelledby="reward-title">
+  <div class="panel">
+    <h1 id="reward-title" tabindex="-1">CHOOSE YOUR REWARD</h1>
+    <p>You keep it for good, in every world. For the other one, beat them again in a harder Rematch.</p>
+    <div class="choices">
+      <button type="button" id="reward-form"><span id="reward-form-pic"></span><b>Ten-Tails Jinchuriki Transformation Mode</b><span>Turn into a faster, stronger version of yourself that flies, throws orbs with ranged attacks and blocks with them.</span><small id="reward-form-keys"></small></button>
+      <button type="button" id="reward-tails"><span id="reward-tails-pic"></span><b>Ten-Tails Companion Pet</b><span>The 10 Tails floats at your side, attacks nearby enemies and brings your mana back faster.</span><small id="reward-tails-keys"></small></button>
+    </div>
+  </div>
+</div>
+
+<!-- Achievements -->
+<div id="ach" class="overlay starry" role="dialog" aria-labelledby="ach-title">
+  <div class="panel wide-panel">
+    <h1 id="ach-title">ACHIEVEMENTS</h1>
+    <p class="bank" id="ach-count"></p>
+    <div class="ach-bar"><span id="ach-fill"></span></div>
+    <p class="note top">Shared by all your worlds. Worlds with cheats don't count.</p>
+    <div id="ach-list" class="ach-list"></div>
+    <div class="buttons"><button id="ach-back" type="button">Back</button></div>
+  </div>
+</div>
+
+<!-- Bestiary -->
+<div id="beasts" class="overlay starry" role="dialog" aria-labelledby="beasts-title">
+  <div class="panel beasts-panel">
+    <h1 id="beasts-title">BESTIARY</h1>
+    <p class="bank" id="beasts-count"></p>
+    <div class="beasts">
+      <div id="beasts-list"></div>
+      <div id="beast-page"></div>
+    </div>
+    <div class="buttons"><button id="beasts-back" type="button">Back</button></div>
+  </div>
+</div>
+
+<!-- Settings -->
+<div id="settings" class="overlay" role="dialog" aria-labelledby="settings-title">
+  <div class="panel wide-panel settings">
+    <h1 id="settings-title">SETTINGS</h1>
+    <div id="set-tabs" class="tabs" role="tablist">
+      <button type="button" role="tab" data-tab="game" aria-selected="true">Sound &amp; display</button>
+      <button type="button" role="tab" data-tab="keys" aria-selected="false">Controls</button>
+      <button type="button" role="tab" data-tab="pad" aria-selected="false">Controller</button>
+      <button type="button" role="tab" data-tab="look" aria-selected="false">Character</button>
+      <button type="button" role="tab" data-tab="saves" aria-selected="false">Saves</button>
+      <button type="button" role="tab" data-tab="desktop" id="tab-desktop" aria-selected="false" hidden>Desktop app</button>
+    </div>
+    <div data-page="game">
+      <h2>SOUND</h2>
+      <button type="button" class="toggle" id="set-mute" aria-pressed="false">Mute everything (N)</button>
+      <label class="zoom"><span>Sound Volume <b id="set-sound-v"></b></span><input type="range" id="set-sound" min="0" max="100" step="5" aria-label="Sound volume"></label>
+      <label class="zoom"><span>Music Volume <b id="set-music-v"></b></span><input type="range" id="set-music" min="0" max="100" step="5" aria-label="Music volume"></label>
+      <h2>DISPLAY</h2>
+      <label class="zoom"><span>Zoom <b id="zoom-value"></b> <em id="zoom-keys">[ and ]</em></span><input type="range" id="zoom" min="1" max="4" step="1" value="2" aria-label="Zoom"></label>
+      <div class="toggles two">
+        <button type="button" class="toggle" id="set-map">Map (M)</button>
+        <button type="button" class="toggle" id="set-fps" data-set="fps">FPS counter (F3)</button>
+        <button type="button" class="toggle" data-set="damage">Damage numbers</button>
+        <button type="button" class="toggle" data-set="shake">Screen shake</button>
+        <button type="button" class="toggle" data-set="names">Player names</button>
+        <button type="button" class="toggle" data-set="hints">Controls hint at start</button>
+      </div>
+    </div>
+    <div data-page="keys" hidden>
+      <div id="keys-list" class="keys-list"></div>
+      <p class="keys-fixed"><b>1-9 / wheel</b> hotbar &nbsp; <b>Left click</b> use, mine, attack, cast &nbsp; <b>Right click</b> place, open, drink, scoop &nbsp; <b>Esc</b> menu</p>
+      <p id="keys-note" class="note" role="status"></p>
+      <button type="button" id="keys-reset" class="toggle">Reset all keys to standard</button>
+    </div>
+    <div data-page="pad" hidden>
+      <p class="note top" id="pad-status"></p>
+      <div class="toggles two">
+        <button type="button" class="toggle" data-set="assist">Aim assist</button>
+        <button type="button" class="toggle" id="pad-prompts">Button prompts</button>
+      </div>
+      <label class="zoom"><span>Stick deadzone <b id="pad-dead-v"></b></span><input type="range" id="pad-dead" min="5" max="45" step="1" aria-label="Stick deadzone"></label>
+      <h2>BUTTONS</h2>
+      <div id="pad-list" class="keys-list"></div>
+      <p class="note" id="pad-style-note"></p>
+    </div>
+    <div data-page="saves" hidden>
+      <h2>EVERYTHING AT ONCE</h2>
+      <p class="note top">One file with all your worlds, coins, addons, pets, achievements and settings. It works on the website and in the Windows app.</p>
+      <div class="toggles two">
+        <button type="button" class="toggle" id="save-all">Back up everything</button>
+        <button type="button" class="toggle" id="load-all">Restore a backup</button>
+      </div>
+      <input type="file" id="backup-file" accept=".json,application/json" hidden aria-label="Backup file">
+      <div id="restore-box" class="warn" hidden>
+        <p id="restore-text"></p>
+        <div class="toggles two"><button type="button" class="toggle" id="restore-no">Cancel</button><button type="button" class="toggle" id="restore-yes">Replace everything</button></div>
+      </div>
+      <p id="save-note" class="note" role="status"></p>
+      <div id="auto-saves" hidden>
+        <h2>AUTOMATIC BACKUPS</h2>
+        <div id="auto-list" class="auto-list"></div>
+        <button type="button" class="toggle" id="open-backups">Open the backups folder</button>
+      </div>
+    </div>
+    <div data-page="desktop" hidden>
+      <h2>WINDOW</h2>
+      <button type="button" class="toggle" id="set-full">Fullscreen (F11)</button>
+      <h2>DISCORD</h2>
+      <button type="button" class="toggle" data-set="discord">Discord Rich Presence</button>
+      <p class="note" id="discord-note"></p>
+      <p class="note">Shows what you are doing on your Discord profile. In a multiplayer room with a free place it also shows a Join Room button, so anyone who can see your profile could join.</p>
+      <p class="note" id="desk-version"></p>
+    </div>
+    <div data-page="look" hidden>
+      <h2>CHARACTER <span class="tag-sm">Features+</span></h2>
+      <p class="note top" id="look-note"></p>
+      <div id="look-box" class="look" hidden>
+        <canvas id="look-preview" width="30" height="40" aria-label="Your character"></canvas>
+        <div id="look-rows" class="look-rows"></div>
+      </div>
+    </div>
+    <div class="buttons"><button id="settings-back" type="button" class="primary">Done</button></div>
+  </div>
+</div>
+
+<!-- Upload a world file -->
+<div id="import" class="overlay starry" role="dialog" aria-labelledby="import-title">
+  <div class="panel small-panel">
+    <h1 id="import-title">UPLOAD WORLD</h1>
+    <p id="import-text" class="import-text"></p>
+    <p class="note top" id="import-note">This adds it to your worlds. Nothing you already have is replaced.</p>
+    <div class="buttons">
+      <button id="import-go" type="button" class="primary">Add to my worlds</button>
+      <button id="import-cancel" type="button">Back</button>
+    </div>
+  </div>
+</div>
+
+<!-- World creation -->
+<div id="create" class="overlay starry">
+  <form class="panel create-panel" id="create-form" autocomplete="off" novalidate>
+    <h1>NEW WORLD</h1>
+    <div class="cols"><div>
+    <label class="field"><span>World name</span><input id="f-name" maxlength="24" value="My World" spellcheck="false"></label>
+    <label class="field"><span>Seed <em>leave blank for random</em></span><input id="f-seed" maxlength="24" placeholder="random" spellcheck="false"></label>
+
+    <fieldset class="choice">
+      <legend>World size</legend>
+      <label><input type="radio" name="size" value="small"><span>Small<small>600 &times; 240</small></span></label>
+      <label><input type="radio" name="size" value="medium" checked><span>Medium<small>1000 &times; 320</small></span></label>
+      <label><input type="radio" name="size" value="large"><span>Large<small>1600 &times; 400</small></span></label>
+      <label class="plus" hidden><input type="radio" name="size" value="tiny"><span>Tiny<small>400 &times; 200</small></span></label>
+      <label class="plus" hidden><input type="radio" name="size" value="huge"><span>Huge<small>2400 &times; 500</small></span></label>
+    </fieldset>
+
+    <fieldset class="choice diff">
+      <legend>Difficulty</legend>
+      <label><input type="radio" name="difficulty" value="classic" checked><span>Classic<small>Standard health, damage and drops.</small></span></label>
+      <label><input type="radio" name="difficulty" value="expert"><span>Expert<small>Faster, tougher slimes. More gel and ore.</small></span></label>
+      <label class="hc"><input type="radio" name="difficulty" value="hardcore"><span>Hardcore<small>One life. Dying deletes the world.</small></span></label>
+    </fieldset>
+
+    <div class="preset">
+      <span>World preset <em>size, seed and custom settings in one line</em></span>
+      <div class="row">
+        <button type="button" id="preset-copy">Copy Preset</button>
+        <button type="button" id="preset-paste">Paste Preset</button>
+      </div>
+      <input id="f-preset" placeholder="or paste it here: EXP1..." spellcheck="false" maxlength="600" aria-label="World preset">
+      <p id="preset-note" class="note" role="status" hidden></p>
+    </div>
+
+    </div><div>
+    <details id="gen-box" class="gen" hidden>
+      <summary>Custom World <span class="tag-sm">Features+</span> <em id="gen-state"></em></summary>
+      <div id="gen-sliders" class="gen-sliders"></div>
+      <div id="gen-structs" class="toggles"></div>
+      <button type="button" id="gen-reset">Back to standard</button>
+    </details>
+    <p class="note gen-locked" id="gen-locked">Switch on Features+ in the Workshop to change ore, chests, trees, hills, day length and structures.</p>
+
+    <label class="check">
+      <input type="checkbox" id="f-cheats">
+      <span><b>Enable cheats</b> Item spawner, god mode, fly and more (F2 or ~). Saved with this world and can't be changed later.</span>
+    </label>
+    <label class="check ff">
+      <input type="checkbox" id="f-ff">
+      <span><b>Friendly Fire</b> In multiplayer, players can hurt each other with weapons, magic and bombs. The host can change this later.</span>
+    </label>
+    <label class="check np">
+      <input type="checkbox" id="f-nopets">
+      <span><b>Disable Pets</b> Nobody can bring a Pet Companion or use the 10 Tails Jutsu here. Saved with this world and can't be changed later.</span>
+    </label>
+    <div class="world-addons">
+      <p>Addons in this world: <b id="create-tag" class="wtag"></b><br><small>Locked in for good when you create it.</small></p>
+      <button type="button" id="create-workshop">Workshop</button>
+    </div>
+    </div></div>
+    <p class="warn" id="create-warn" hidden></p>
+    <div class="row">
+      <button type="button" id="btn-back">Back</button>
+      <button type="submit" id="btn-go" class="primary">Create World</button>
+    </div>
+  </form>
+</div>
+
+<!-- Multiplayer -->
+<div id="mp" class="overlay starry">
+  <div class="panel create-panel mp-panel">
+    <h1>MULTIPLAYER</h1>
+    <label class="field"><span>Your name <em>leave blank for a random guest tag</em></span><input id="mp-name" maxlength="16" placeholder="Guest" spellcheck="false" autocomplete="off"></label>
+    <h2>HOST</h2>
+    <p class="note">Friends join with a 5-character room code. Up to 4 players, no accounts needed.</p>
+    <div class="row">
+      <button type="button" id="mp-host-saved" class="primary">Host a saved world<span class="sub" id="mp-host-saved-info"></span></button>
+      <button type="button" id="mp-host-new">Host a new world</button>
+    </div>
+    <h2>JOIN</h2>
+    <form class="row" id="mp-join-form" autocomplete="off">
+      <input id="mp-code-in" maxlength="5" placeholder="ROOM CODE" spellcheck="false" aria-label="Room code">
+      <button type="submit" id="mp-join" class="primary">Join World</button>
+    </form>
+    <p id="mp-status" class="note" role="status" hidden></p>
+    <div class="row"><button type="button" id="mp-back">Back</button></div>
+  </div>
+</div>
+
+<!-- Loading -->
+<div id="loading" class="overlay">
+  <div class="panel small-panel">
+    <h1>EXPERIMENTAL</h1>
+    <p id="loading-text">Generating world&hellip;</p>
+  </div>
+</div>
+
+<!-- Pause menu -->
+<div id="menu" class="overlay" role="dialog" aria-label="Paused">
+  <div class="panel menu-panel">
+    <h1>PAUSED</h1>
+    <p class="world-info" id="world-info"></p>
+    <p id="mp-net-status" class="net-status" role="status" hidden></p>
+    <div id="mp-box" class="mp-box" hidden>
+      <p class="room">Room code <b id="mp-code"></b> <button type="button" id="mp-copy">Copy</button></p>
+      <p id="mp-players" class="players"></p>
+      <p id="mp-addons" class="players"></p>
+      <button type="button" id="mp-ff" class="toggle" aria-pressed="false">Friendly Fire: OFF</button>
+    </div>
+    <div class="buttons"><button id="resume" type="button" class="primary">Resume</button></div>
+    <div class="menu-groups">
+      <div id="menu-more">
+        <h2>COLLECTION</h2>
+        <button id="menu-workshop" type="button">Workshop</button>
+        <button id="menu-pets" type="button">Pets</button>
+        <button id="menu-beasts" type="button">Bestiary</button>
+        <button id="menu-ach" type="button">Achievements</button>
+      </div>
+      <div id="menu-world">
+        <h2>THIS WORLD</h2>
+        <button id="mp-host-btn" type="button" hidden>Host for friends</button>
+        <button id="cheats-open" type="button" class="cheat-btn" hidden>Cheats</button>
+        <button id="menu-preset" type="button">Copy World Preset</button>
+        <button id="export" type="button">Download World</button>
+      </div>
+      <div>
+        <h2>OPTIONS &amp; HELP</h2>
+        <button id="menu-settings" type="button">Settings</button>
+        <button id="menu-keys" type="button">Controls</button>
+        <a id="wiki" href="./encyclopedia/index.html" target="_blank" rel="opener" title="Opens a new tab">Encyclopedia</a>
+        <a id="library" href="../../hub.html">Back to Library</a>
+      </div>
+    </div>
+    <div class="buttons"><button id="quit" type="button">Save &amp; Quit to Title</button></div>
+    <p class="note" id="browser-note">Worlds save by themselves in this browser. Download one to keep a backup.</p>
+  </div>
+</div>
+
+<!-- Crafting + inventory (game keeps running) -->
+<aside id="craft" class="side" aria-label="Crafting and inventory" hidden>
+  <header>
+    <h2>CRAFTING</h2>
+    <button type="button" id="craft-close" aria-label="Close crafting">&times;</button>
+  </header>
+  <p id="station" class="station"></p>
+  <div id="equip" class="equip"></div>
+  <h3>HOTBAR <span>click a slot to hold it, Shift+click to empty it</span></h3>
+  <div id="slots" class="slots"></div>
+  <h3>RECIPES</h3>
+  <div id="recipes" class="recipes"></div>
+  <h3>INVENTORY</h3>
+  <p class="hint">Click an item to put it in your selected hotbar slot. Click armor or an accessory to wear it.</p>
+  <div id="inv" class="inv"></div>
+</aside>
+
+<!-- Chest storage (game keeps running) -->
+<aside id="chest" class="side" aria-label="Chest" hidden>
+  <header>
+    <h2 id="chest-title">CHEST</h2>
+    <button type="button" id="chest-close" aria-label="Close chest">&times;</button>
+  </header>
+  <div class="chest-actions">
+    <button type="button" id="chest-take">Take all</button>
+    <button type="button" id="chest-store">Store all</button>
+  </div>
+  <p class="hint">Click to move a stack, Shift+click to move one. &ldquo;Store all&rdquo; keeps your hotbar and gear.</p>
+  <h3>IN THE CHEST <span id="chest-count"></span></h3>
+  <div id="chest-items" class="inv"></div>
+  <h3>YOUR ITEMS</h3>
+  <div id="chest-inv" class="inv"></div>
+</aside>
+
+<!-- NPC shop (game keeps running) -->
+<aside id="shop" class="side" aria-label="Shop" hidden>
+  <header>
+    <h2 id="shop-title">SHOP</h2>
+    <button type="button" id="shop-close" aria-label="Close shop">&times;</button>
+  </header>
+  <p id="shop-greet" class="station ok"></p>
+  <p class="coins-line">Your coins: <b id="shop-coins">0</b></p>
+  <div id="shop-items" class="recipes"></div>
+  <p class="hint">Leaving in <span id="shop-time"></span>.</p>
+</aside>
+
+<!-- Piggy Bank (game keeps running) -->
+<aside id="piggy" class="side" aria-label="Piggy Bank" hidden>
+  <header>
+    <h2>PIGGY BANK</h2>
+    <button type="button" data-close-side aria-label="Close Piggy Bank">&times;</button>
+  </header>
+  <p class="warn" id="piggy-cheat" hidden>This world has <b>[CHEATS]</b>, so its coins can't be banked. The Piggy Bank pays for addons and pets in <b>every</b> world, and coins are free here. Pay in from a world without cheats.</p>
+  <p class="coins-line">In your pocket: <b id="piggy-mine">0</b> coins</p>
+  <p class="coins-line">Saved up: <b id="piggy-bank">0</b> coins <small>(all worlds)</small></p>
+  <div class="chest-actions">
+    <button type="button" data-pay="10">Pay in 10</button>
+    <button type="button" data-pay="100">Pay in 100</button>
+    <button type="button" data-pay="all" class="wide">Pay in everything</button>
+  </div>
+  <p class="hint">One way only: coins you pay in can't be taken out again. Spend them in the Workshop or on a pet, from the title screen or the pause menu.</p>
+</aside>
+
+<!-- Jukebox (game keeps running) -->
+<aside id="juke" class="side" aria-label="Jukebox" hidden>
+  <header>
+    <h2>JUKEBOX</h2>
+    <button type="button" data-close-side aria-label="Close Jukebox">&times;</button>
+  </header>
+  <p class="station" id="juke-now"></p>
+  <div class="toggles">
+    <button type="button" class="toggle" data-mode="loop">Loop</button>
+    <button type="button" class="toggle" data-mode="once">Play once</button>
+    <button type="button" class="toggle" data-mode="all">Play all</button>
+  </div>
+  <div class="chest-actions"><button type="button" id="juke-stop" class="wide">Stop</button></div>
+  <h3>THEMES</h3>
+  <div id="juke-list" class="recipes"></div>
+  <p class="hint">Heard within about 26 tiles, by everyone in the world. Boss music is louder. You find a theme the first time you hear it.</p>
+</aside>
+
+<!-- Summoning Scroll (game keeps running) -->
+<aside id="summon" class="side" aria-label="Summoning Scroll" hidden>
+  <header>
+    <h2>SUMMON AN ALLY</h2>
+    <button type="button" data-close-side aria-label="Close the scroll">&times;</button>
+  </header>
+  <p class="station" id="summon-now"></p>
+  <div id="summon-list" class="recipes"></div>
+  <p class="hint">Enemies and bosses beaten in this world show up here. One ally at a time: a new one replaces the old one.</p>
+</aside>
+
+<!-- Cheat panel: only worlds created with "Enable cheats" -->
+<aside id="cheats" class="side cheats" aria-label="Cheats" hidden>
+  <header>
+    <h2>CHEATS</h2>
+    <button type="button" id="cheats-close" aria-label="Close cheats">&times;</button>
+  </header>
+  <h3>TOGGLES</h3>
+  <div class="toggles">
+    <button type="button" class="toggle" data-cheat="god" aria-pressed="false">God Mode</button>
+    <button type="button" class="toggle" data-cheat="fly" aria-pressed="false">Noclip / Fly</button>
+    <button type="button" class="toggle" data-cheat="instant" aria-pressed="false">Instant Mine</button>
+  </div>
+  <h3>WORLD</h3>
+  <div class="chest-actions">
+    <button type="button" id="cheat-day">Set Day</button>
+    <button type="button" id="cheat-night">Set Night</button>
+    <button type="button" id="cheat-clear" class="wide">Clear All Enemies</button>
+  </div>
+  <h3>SPAWN <span>near the cursor</span></h3>
+  <div id="cheat-spawns" class="spawns"></div>
+  <h3>ITEMS <span>click to add a stack</span></h3>
+  <div id="cheat-items" class="inv"></div>
+  <p class="hint">Fly: WASD / arrows, hold Shift to go faster.</p>
+</aside>
+
+<!-- Hardcore death -->
+<!-- Multiplayer disconnect -->
+<div id="netmsg" class="overlay">
+  <div class="panel small-panel">
+    <h1>DISCONNECTED</h1>
+    <p id="netmsg-text">The host left the game.</p>
+    <div class="buttons"><button id="netmsg-ok" type="button">Back to Title</button></div>
+  </div>
+</div>
+
+<div id="dead" class="overlay">
+  <div class="panel small-panel">
+    <h1 class="red">YOU DIED</h1>
+    <p id="dead-text">Your hardcore world is gone.</p>
+    <div class="buttons"><button id="dead-ok" type="button">Back to Title</button></div>
+  </div>
+</div>
+
+<script src="./music.js"></script>
+<script src="./creatures.js"></script>
+<script src="./bossart.js"></script>
+<script src="./tenart.js"></script>
+<script src="./gamepad.js"></script>
+<script src="./game.js"></script>
+</body>
+</html>

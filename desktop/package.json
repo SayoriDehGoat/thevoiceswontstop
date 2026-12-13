@@ -1,0 +1,42 @@
+{
+  "name": "experimental-desktop",
+  "productName": "Experimental",
+  "version": "1.0.0",
+  "description": "Experimental, a sandbox game, as a Windows app",
+  "author": "thevoiceswontstop.dev",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "dev": "electron .",
+    "test": "node test/presence.test.js",
+    "build:win": "electron-builder --win --x64 --publish never"
+  },
+  "dependencies": {
+    "discord-rpc": "4.0.1"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "dev.thevoiceswontstop.experimental",
+    "productName": "Experimental",
+    "directories": { "output": "../../experimental-desktop", "buildResources": "build" },
+    "files": [
+      "main.js", "preload.js", "presence.js", "config.json", "package.json",
+      { "from": "../games/sandbox", "to": "game", "filter": ["**/*"] }
+    ],
+    "win": {
+      "icon": "build/icon.png",
+      "target": ["nsis", "portable"]
+    },
+    "nsis": {
+      "artifactName": "Experimental-Setup-${version}.exe",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "deleteAppDataOnUninstall": false,
+      "shortcutName": "Experimental"
+    },
+    "portable": { "artifactName": "Experimental-Portable-${version}.exe" }
+  }
+}

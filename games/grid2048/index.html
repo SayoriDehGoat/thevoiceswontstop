@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0f">
+<meta name="robots" content="noindex, nofollow">
+<title>2048</title>
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --bg: #0b0b0f; --panel: #14141b; --panel-hi: #1b1b25; --line: #262633;
+    --text: #e7e7ee; --muted: #8a8a99;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+    min-height: 100vh; min-height: 100dvh; padding: 12px;
+    overscroll-behavior: none; -webkit-user-select: none; user-select: none;
+  }
+  header { width: min(100%, 520px); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .nav { display: flex; gap: 8px; }
+  .btn {
+    font: inherit; font-size: 14px; font-weight: 600; color: var(--text); text-decoration: none;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    padding: 8px 12px; cursor: pointer;
+  }
+  .btn:hover, .btn:focus-visible { background: var(--panel-hi); border-color: #3a3a4a; outline: none; }
+  .scores { display: flex; gap: 8px; }
+  .score { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 5px 12px; text-align: center; min-width: 74px; }
+  .score span { display: block; font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .score b { display: block; font-size: 18px; font-variant-numeric: tabular-nums; }
+  .stage {
+    width: min(100%, 520px, calc(100vh - 160px));
+    width: min(100%, 520px, calc(100dvh - 160px));
+    aspect-ratio: 1 / 1;
+  }
+  canvas { display: block; width: 100%; height: 100%; border-radius: 14px; }
+  .hint { color: var(--muted); font-size: 13px; text-align: center; margin: 0; }
+</style>
+</head>
+<body>
+<header>
+  <nav class="nav">
+    <a class="btn" href="../../hub.html">&larr; Back</a>
+    <a class="btn" href="../../index.html" id="lock">Lock</a>
+    <button class="btn" type="button" id="new">New</button>
+  </nav>
+  <div class="scores">
+    <div class="score"><span>Score</span><b id="score">0</b></div>
+    <div class="score"><span>Best</span><b id="best">0</b></div>
+  </div>
+</header>
+
+<div class="stage"><canvas id="board" aria-label="2048 game board"></canvas></div>
+<p class="hint">Arrows / WASD or swipe to slide &middot; N for a new game &middot; Esc to lock</p>
+
+<script src="../../js/core.js"></script>
+<script src="../common.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var SIZE = 4;
+  var BEST_KEY = 'tvws.2048.best';
+  var SAVE_KEY = 'tvws.2048.state';
+
+  var COLORS = {
+    2:    ['#2f3445', '#d9def0'],
+    4:    ['#39405a', '#e4e8f7'],
+    8:    ['#3d6df2', '#ffffff'],
+    16:   ['#5b5cf0', '#ffffff'],
+    32:   ['#8a4ef0', '#ffffff'],
+    64:   ['#c043e0', '#ffffff'],
+    128:  ['#e64a8f', '#ffffff'],
+    256:  ['#f0596a', '#ffffff'],
+    512:  ['#f57b45', '#ffffff'],
+    1024: ['#f5a623', '#1a1a1a'],
+    2048: ['#f2d43a', '#1a1a1a']
+  };
+  var SUPER = ['#ffffff', '#111111'];
+
+  var canvas = document.getElementById('board');
+  var ctx = canvas.getContext('2d');
+  var scoreEl = document.getElementById('score');
+  var bestEl = document.getElementById('best');
+
+  var grid, score, won, keepGoing, over;
+  var best = TVWS.getBest(BEST_KEY);
+  var anims = {};       // cell index -> { t0, kind: 'new' | 'merge' }
+  var rafPending = false;
+
+  function emptyGrid() {
+    var g = [];
+    for (var r = 0; r < SIZE; r++) { g.push([]); for (var c = 0; c < SIZE; c++) g[r].push(0); }
+    return g;
+  }
+
+  function newGame() {
+    grid = emptyGrid();
+    score = 0; won = false; keepGoing = false; over = false;
+    anims = {};
+    spawn(); spawn();
+    save(); hud(); requestDraw();
+  }
+
+  function loadGame() {
+    var s = TVWS.loadJSON(SAVE_KEY, null);
+    if (!s || !Array.isArray(s.grid) || s.grid.length !== SIZE) return false;
+    for (var r = 0; r < SIZE; r++) {
+      if (!Array.isArray(s.grid[r]) || s.grid[r].length !== SIZE) return false;
+      for (var c = 0; c < SIZE; c++) if (typeof s.grid[r][c] !== 'number') return false;
+    }
+    grid = s.grid; score = s.score | 0; won = !!s.won; keepGoing = !!s.keepGoing;
+    over = !canMove();
+    return true;
+  }
+
+  function save() {
+    TVWS.saveJSON(SAVE_KEY, { grid: grid, score: score, won: won, keepGoing: keepGoing });
+  }
+
+  function hud() {
+    scoreEl.textContent = score.toLocaleString();
+    bestEl.textContent = best.toLocaleString();
+  }
+
+  function spawn() {
+    var free = [];
+    for (var r = 0; r < SIZE; r++) for (var c = 0; c < SIZE; c++) if (!grid[r][c]) free.push(r * SIZE + c);
+    if (!free.length) return;
+    var idx = free[(Math.random() * free.length) | 0];
+    grid[(idx / SIZE) | 0][idx % SIZE] = Math.random() < 0.9 ? 2 : 4;
+    anims[idx] = { t0: performance.now(), kind: 'new' };
+  }
+
+  // Slide one line toward index 0 and merge equal neighbours once.
+  function slideLine(line) {
+    var vals = line.filter(function (v) { return v; });
+    var out = [], merged = [], gained = 0;
+    for (var i = 0; i < vals.length; i++) {
+      if (i + 1 < vals.length && vals[i] === vals[i + 1]) {
+        var v = vals[i] * 2;
+        out.push(v); gained += v; merged.push(out.length - 1);
+        i++;
+      } else {
+        out.push(vals[i]);
+      }
+    }
+    while (out.length < SIZE) out.push(0);
+    return { out: out, merged: merged, gained: gained };
+  }
+
+  // d: 0 left, 1 right, 2 up, 3 down
+  function move(d) {
+    if (over) return;
+    if (won && !keepGoing) { keepGoing = true; save(); requestDraw(); return; }
+
+    var moved = false, gained = 0, now = performance.now();
+    anims = {};
+    for (var k = 0; k < SIZE; k++) {
+      var cells = [];
+      for (var i = 0; i < SIZE; i++) {
+        if (d === 0) cells.push([k, i]);
+        else if (d === 1) cells.push([k, SIZE - 1 - i]);
+        else if (d === 2) cells.push([i, k]);
+        else cells.push([SIZE - 1 - i, k]);
+      }
+      var line = cells.map(function (p) { return grid[p[0]][p[1]]; });
+      var res = slideLine(line);
+      for (i = 0; i < SIZE; i++) {
+        var p = cells[i];
+        if (grid[p[0]][p[1]] !== res.out[i]) moved = true;
+        grid[p[0]][p[1]] = res.out[i];
+      }
+      for (i = 0; i < res.merged.length; i++) {
+        var mp = cells[res.merged[i]];
+        anims[mp[0] * SIZE + mp[1]] = { t0: now, kind: 'merge' };
+      }
+      gained += res.gained;
+    }
+    if (!moved) return;
+
+    TVWS.sfx(gained ? 'merge' : 'move');
+    score += gained;
+    best = TVWS.submitBest(BEST_KEY, score);
+    spawn();
+
+    if (!won) {
+      for (var r = 0; r < SIZE; r++) for (var c = 0; c < SIZE; c++) if (grid[r][c] >= 2048) won = true;
+      if (won) TVWS.sfx('win');
+    }
+    over = !canMove();
+    if (over) TVWS.sfx('over');
+    if (over) TVWS.remove(SAVE_KEY); else save();
+    hud(); requestDraw();
+  }
+
+  function canMove() {
+    for (var r = 0; r < SIZE; r++) {
+      for (var c = 0; c < SIZE; c++) {
+        var v = grid[r][c];
+        if (!v) return true;
+        if (c + 1 < SIZE && grid[r][c + 1] === v) return true;
+        if (r + 1 < SIZE && grid[r + 1][c] === v) return true;
+      }
+    }
+    return false;
+  }
+
+  // ---- Rendering ----
+  function requestDraw() {
+    if (rafPending) return;
+    rafPending = true;
+    requestAnimationFrame(draw);
+  }
+
+  function draw(now) {
+    rafPending = false;
+    var S = canvas.width;
+    var gap = S * 0.03;
+    var cell = (S - gap * (SIZE + 1)) / SIZE;
+    var radius = cell * 0.1;
+    var animating = false;
+
+    ctx.clearRect(0, 0, S, S);
+    ctx.fillStyle = '#16161e';
+    TVWS.roundRect(ctx, 0, 0, S, S, S * 0.03);
+    ctx.fill();
+
+    for (var r = 0; r < SIZE; r++) {
+      for (var c = 0; c < SIZE; c++) {
+        var x = gap + c * (cell + gap), y = gap + r * (cell + gap);
+        ctx.fillStyle = '#20202b';
+        TVWS.roundRect(ctx, x, y, cell, cell, radius);
+        ctx.fill();
+
+        var v = grid[r][c];
+        if (!v) continue;
+
+        var scale = 1;
+        var a = anims[r * SIZE + c];
+        if (a) {
+          var t = (now - a.t0) / (a.kind === 'new' ? 140 : 160);
+          if (t < 1) {
+            animating = true;
+            scale = a.kind === 'new' ? 0.3 + 0.7 * t : 1 + 0.14 * Math.sin(Math.PI * t);
+          }
+        }
+
+        var col = COLORS[v] || SUPER;
+        var w = cell * scale, ox = x + (cell - w) / 2, oy = y + (cell - w) / 2;
+        ctx.fillStyle = col[0];
+        if (v >= 128) { ctx.shadowColor = col[0]; ctx.shadowBlur = cell * 0.25; }
+        TVWS.roundRect(ctx, ox, oy, w, w, radius * scale);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+
+        var digits = String(v).length;
+        var fs = cell * (digits <= 2 ? 0.45 : digits === 3 ? 0.38 : digits === 4 ? 0.3 : 0.24) * scale;
+        ctx.fillStyle = col[1];
+        ctx.font = '800 ' + Math.round(fs) + 'px system-ui, -apple-system, "Segoe UI", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(String(v), x + cell / 2, y + cell / 2 + fs * 0.04);
+      }
+    }
+
+    var showWin = won && !keepGoing && !over;
+    if (over || showWin) {
+      ctx.fillStyle = 'rgba(11, 11, 15, 0.74)';
+      TVWS.roundRect(ctx, 0, 0, S, S, S * 0.03);
+      ctx.fill();
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = showWin ? '#f2d43a' : '#e7e7ee';
+      ctx.font = '800 ' + Math.round(S * 0.09) + 'px system-ui, -apple-system, "Segoe UI", sans-serif';
+      ctx.fillText(showWin ? '2048!' : 'Game over', S / 2, S / 2 - S * 0.045);
+      ctx.fillStyle = '#8a8a99';
+      ctx.font = '500 ' + Math.round(S * 0.032) + 'px system-ui, -apple-system, "Segoe UI", sans-serif';
+      ctx.fillText(showWin ? 'Tap / Enter to keep going · N for new game'
+                           : 'Score ' + score.toLocaleString() + ' · Tap / Enter for new game',
+                   S / 2, S / 2 + S * 0.05);
+    }
+
+    if (animating) requestDraw();
+  }
+
+  // ---- Input ----
+  var DIRS = { arrowleft: 0, a: 0, arrowright: 1, d: 1, arrowup: 2, w: 2, arrowdown: 3, s: 3 };
+  var SWIPES = { left: 0, right: 1, up: 2, down: 3 };
+
+  function primary() {
+    if (over) newGame();
+    else if (won && !keepGoing) { keepGoing = true; save(); requestDraw(); }
+  }
+
+  window.addEventListener('keydown', function (e) {
+    var k = TVWS.keyName(e);
+    if (!k) return;
+    if (k in DIRS) { e.preventDefault(); move(DIRS[k]); }
+    else if ((k === 'enter' || k === ' ') && !e.repeat) { e.preventDefault(); primary(); }
+    else if (k === 'n' && !e.repeat) newGame();
+  });
+
+  TVWS.onSwipe(canvas, {
+    threshold: 24,
+    onSwipe: function (d) { move(SWIPES[d]); },
+    onTap: primary
+  });
+
+  document.getElementById('new').addEventListener('click', newGame);
+  TVWS.setupNav({ lock: document.getElementById('lock') });
+
+  window.addEventListener('resize', function () { TVWS.fitCanvas(canvas); requestDraw(); });
+  if (!loadGame()) newGame();
+  hud();
+  TVWS.fitCanvas(canvas);
+  requestDraw();
+})();
+</script>
+</body>
+</html>

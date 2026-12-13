@@ -1,0 +1,12 @@
+# Cloudflare Pages settings for thevoiceswontstop.dev (used by `npx wrangler pages deploy`).
+# With this file, Wrangler is the source of truth for the project's bindings.
+name = "thevoiceswontstop"
+pages_build_output_dir = "."
+compatibility_date = "2026-11-01"
+
+# Sandbox multiplayer: /api/room (functions/api/room.js) talks to the room relay Durable Object,
+# which lives in the separate "tvws-rooms" Worker (worker/). Deploy that Worker first.
+[[durable_objects.bindings]]
+name = "ROOMS"
+class_name = "RoomHub"
+script_name = "tvws-rooms"

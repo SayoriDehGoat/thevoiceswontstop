@@ -1,0 +1,15 @@
+# The Sandbox multiplayer room relay (a Durable Object). Deploy once with:
+#   cd worker && npx wrangler deploy
+# The Pages site reaches it through functions/api/room.js and the ROOMS binding in ../wrangler.toml.
+name = "tvws-rooms"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = false            # only reachable through the Pages site (/api/room)
+
+[[durable_objects.bindings]]
+name = "ROOMS"
+class_name = "RoomHub"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["RoomHub"]   # SQLite-backed: works on the Workers Free plan

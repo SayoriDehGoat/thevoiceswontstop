@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0f">
+<meta name="robots" content="noindex, nofollow">
+<title>Library</title>
+<link rel="icon" href="./favicon.ico" sizes="32x32">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<script>
+  // Only reachable after the front-page sequence in this tab.
+  (function () {
+    try {
+      if (sessionStorage.getItem('tvws.k') !== '1') window.location.replace('./index.html');
+    } catch (e) { /* storage blocked: allow */ }
+  })();
+</script>
+<style>
+  :root {
+    --bg: #0b0b0f; --panel: #14141b; --panel-hi: #1b1b25; --line: #262633;
+    --text: #e7e7ee; --muted: #8a8a99; --accent: #7cf29a; --danger: #ff5d73;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--text); }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh;
+    animation: fadein 0.5s ease both;
+  }
+  @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+
+  .top {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 14px max(20px, env(safe-area-inset-right)) 0 max(20px, env(safe-area-inset-left));
+    border-bottom: 1px solid var(--line);
+  }
+  .left { display: flex; align-items: flex-end; gap: 28px; min-width: 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); padding-bottom: 14px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); flex: none; }
+
+  .tabs { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+  .tab {
+    position: relative; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
+    padding: 0 12px 14px; color: var(--muted); text-decoration: none; font-weight: 600; font-size: 15px;
+    border-bottom: 2px solid transparent; margin-bottom: -1px;
+  }
+  .tab:hover, .tab:focus-visible { color: var(--text); outline: none; }
+  .tab[aria-current="page"] { color: var(--text); border-bottom-color: var(--accent); }
+  .badge {
+    min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px;
+    background: var(--danger); color: #fff; font-size: 11px; font-weight: 700;
+    display: inline-grid; place-items: center;
+  }
+  .badge[hidden] { display: none; }
+
+  .btn {
+    font: inherit; font-size: 14px; font-weight: 600; color: var(--text);
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    padding: 8px 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+  }
+  .btn:hover, .btn:focus-visible { background: var(--panel-hi); border-color: #3a3a4a; outline: none; }
+  .lock { margin-bottom: 10px; flex: none; }
+  .btn.danger { color: #ffb3bd; }
+  .btn.danger.armed { background: #3a1018; border-color: var(--danger); color: #fff; }
+
+  main { flex: 1; width: min(100%, 1040px); margin: 0 auto; padding: 28px 20px 40px; }
+  h1 { font-size: 22px; font-weight: 600; margin: 0 0 18px; }
+  h2.section { font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin: 30px 0 12px; }
+  h2.section:first-of-type { margin-top: 0; }
+  section[hidden] { display: none; }
+
+  /* Games */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+  .card {
+    display: flex; flex-direction: column;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
+    transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+  .card:hover, .card:focus-within { transform: translateY(-3px); border-color: #3a3a4a; background: var(--panel-hi); }
+  .card > a.play { display: block; color: inherit; text-decoration: none; outline: none; }
+  .art { aspect-ratio: 16 / 10; background: #101016 center / cover no-repeat; border-bottom: 1px solid var(--line); }
+  .meta { padding: 12px 14px 14px; }
+  .meta h3 { margin: 0 0 4px; font-size: 16px; }
+  .meta p { margin: 0 0 8px; color: var(--muted); font-size: 13px; line-height: 1.45; }
+  .foot { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; padding: 0 14px 12px; margin-top: auto; }
+  .best, .credit { font-size: 11px; color: var(--muted); letter-spacing: 0.04em; }
+  .best { text-transform: uppercase; letter-spacing: 0.08em; }
+  .best b { color: var(--text); font-variant-numeric: tabular-nums; }
+  .credit a { color: var(--muted); }
+  .credit a:hover, .credit a:focus-visible { color: var(--text); }
+
+  /* News */
+  .news-list { display: grid; gap: 12px; max-width: 720px; }
+  .news-item {
+    display: block; text-decoration: none; color: inherit;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .news-item:hover, .news-item:focus-visible { border-color: #3a3a4a; background: var(--panel-hi); outline: none; }
+  .news-item h2 { margin: 4px 0 6px; font-size: 17px; display: flex; align-items: center; gap: 8px; }
+  .news-item p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+  .date { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .new-pill { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: var(--danger); border: 1px solid var(--danger); border-radius: 6px; padding: 1px 6px; }
+  .empty { color: var(--muted); }
+
+  .article { max-width: 720px; }
+  .back { display: inline-block; margin-bottom: 18px; color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; }
+  .back:hover, .back:focus-visible { color: var(--text); outline: none; }
+  .article h1 { font-size: 28px; margin: 6px 0 20px; line-height: 1.25; }
+  .article .body { font-size: 16px; line-height: 1.7; color: #d4d4de; }
+  .article .body p, .article .body ul { margin: 0 0 1em; }
+  .article .body ul { padding-left: 1.3em; }
+  .article .body a { color: var(--accent); }
+  .article .body strong { color: var(--text); }
+
+  /* Settings */
+  .settings { max-width: 640px; display: grid; gap: 22px; }
+  .group { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .group h2 { margin: 0; padding: 12px 16px; font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; border-bottom: 1px solid var(--line); }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+  .row:last-child { border-bottom: 0; }
+  .row .label { min-width: 0; }
+  .row .label b { display: block; font-size: 15px; font-weight: 600; }
+  .row .label span { display: block; margin-top: 3px; font-size: 13px; color: var(--muted); line-height: 1.4; }
+  .row.disabled .label, .row.disabled .control { opacity: 0.45; }
+
+  .switch { position: relative; width: 46px; height: 26px; flex: none; }
+  .switch input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; z-index: 1; }
+  .switch .track { position: absolute; inset: 0; border-radius: 13px; background: #2a2a36; transition: background 0.15s; }
+  .switch .track::after { content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #cfcfda; transition: transform 0.15s, background 0.15s; }
+  .switch input:checked + .track { background: #2f8f53; }
+  .switch input:checked + .track::after { transform: translateX(20px); background: #fff; }
+  .switch input:focus-visible + .track { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .range { display: flex; align-items: center; gap: 10px; flex: none; }
+  .range input { width: 150px; accent-color: var(--accent); }
+  .range output { min-width: 3ch; text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); font-size: 13px; }
+  select {
+    font: inherit; font-size: 14px; color: var(--text); background: #1d1d27; border: 1px solid var(--line);
+    border-radius: 8px; padding: 6px 10px; flex: none;
+  }
+  .credits-list { margin: 0; padding: 12px 16px 14px 34px; font-size: 13px; line-height: 1.8; color: var(--muted); }
+  .credits-list a { color: var(--muted); }
+  .credits-list b { color: var(--text); font-weight: 600; }
+
+  footer { text-align: center; color: #4a4a58; font-size: 12px; padding: 16px; }
+  kbd { font: inherit; border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; background: var(--panel); color: var(--muted); }
+
+  @media (prefers-reduced-motion: reduce) {
+    body { animation: none; }
+    .card, .card:hover, .card:focus-within { transition: none; transform: none; }
+  }
+
+  @media (max-width: 560px) {
+    .left { gap: 10px; }
+    .brand .label { display: none; }
+    .tab { padding: 0 9px 14px; }
+    .range input { width: 110px; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="left">
+    <div class="brand"><span class="dot" aria-hidden="true"></span><span class="label">Library</span></div>
+    <nav class="tabs" aria-label="Sections">
+      <a class="tab" id="tab-games" href="#games">Games</a>
+      <a class="tab" id="tab-news" href="#news">News <span class="badge" id="news-badge" hidden></span></a>
+      <a class="tab" id="tab-settings" href="#settings">Settings</a>
+    </nav>
+  </div>
+  <button id="lock" class="btn lock" type="button" title="Lock and return (Esc)">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+    Lock
+  </button>
+</header>
+
+<main>
+  <section id="view-games">
+    <h2 class="section">Originals</h2>
+    <div class="grid" id="grid-originals"></div>
+    <h2 class="section">More games</h2>
+    <div class="grid" id="grid-imported"></div>
+  </section>
+
+  <section id="view-news" hidden>
+    <h1>News</h1>
+    <div class="news-list" id="news-list"></div>
+  </section>
+
+  <section id="view-article" hidden>
+    <article class="article">
+      <a class="back" href="#news">&larr; All news</a>
+      <div class="date" id="article-date"></div>
+      <h1 id="article-title"></h1>
+      <div class="body" id="article-body"></div>
+    </article>
+  </section>
+
+  <section id="view-settings" hidden>
+    <h1>Settings</h1>
+    <div class="settings">
+      <div class="group">
+        <h2>Sound</h2>
+        <div class="row">
+          <div class="label"><b>Sound</b><span>Master switch for all sound effects.</span></div>
+          <label class="switch control"><input type="checkbox" data-setting="sound" aria-label="Sound"><span class="track"></span></label>
+        </div>
+        <div class="row" data-needs="sound">
+          <div class="label"><b>Volume</b></div>
+          <div class="range control"><input type="range" min="0" max="100" step="5" data-setting="volume" aria-label="Volume"><output id="volume-out"></output></div>
+        </div>
+        <div class="row" data-needs="sound">
+          <div class="label"><b>Sound effects</b><span>Game and menu sounds in Snake, 2048 and here.</span></div>
+          <label class="switch control"><input type="checkbox" data-setting="sfx" aria-label="Sound effects"><span class="track"></span></label>
+        </div>
+      </div>
+
+      <div class="group">
+        <h2>Data on this device</h2>
+        <div class="row">
+          <div class="label"><b>High scores</b><span>Snake and 2048 bests, plus the saved 2048 board.</span></div>
+          <button class="btn danger control" type="button" data-reset="scores">Reset</button>
+        </div>
+        <div class="row">
+          <div class="label"><b>Settings</b><span>Back to defaults.</span></div>
+          <button class="btn danger control" type="button" data-reset="settings">Reset</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <h2>Credits</h2>
+        <ul class="credits-list" id="credits"></ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>Press <kbd>Esc</kbd> to lock.</footer>
+
+<script src="./js/core.js"></script>
+<script src="./news/articles.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  function storeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function storeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function storeDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  // ======================================================================
+  // Games
+  // ======================================================================
+  var ORIGINALS = [
+    { slug: 'snake', name: 'Snake', desc: 'Eat, grow, don’t bite yourself. Arrows / WASD / swipe.', best: 'tvws.snake.best' },
+    { slug: 'grid2048', name: '2048', desc: 'Slide and merge tiles until you hit 2048. Arrows / WASD / swipe.', best: 'tvws.2048.best' },
+    { slug: 'sandbox', name: 'Experimental', desc: 'Dig, build, fight bosses and collect pets, alone or with up to 3 friends by room code. Keyboard + mouse.', note: 'Saves automatically', guide: './games/sandbox/encyclopedia/index.html' }
+  ];
+  var IMPORTED = [
+    { slug: 'hextris', name: 'Hextris', desc: 'Spin the hexagon to match falling blocks. Arrow keys or tap.', by: 'Logan Engstrom, Garrett Finucane, Noah Moroze & Michael Yang', license: 'GPL-3.0', file: 'LICENSE.md', repo: 'hextris/hextris' },
+    { slug: 'darkroom', name: 'A Dark Room', desc: 'A quiet text adventure that keeps growing. Best on a computer.', by: 'Doublespeak Games', license: 'MPL-2.0', file: 'LICENSE.md', repo: 'doublespeakgames/adarkroom' },
+    { slug: 'tower', name: 'Tower Building', desc: 'Drop swinging blocks and stack them as high as you can.', by: 'BMQB, Inc.', license: 'MIT', file: 'LICENSE', repo: 'iamkun/tower_game' },
+    { slug: 'radius-raid', name: 'Radius Raid', desc: 'Space shooter. WASD to move, mouse to aim and fire.', by: 'Jack Rugile', license: 'MIT', file: 'LICENSE.md', repo: 'jackrugile/radius-raid-js13k' },
+    { slug: 'breakout', name: 'Breakout', desc: 'Bounce the ball and smash every brick. Arrows or mouse.', by: 'Jake Gordon', license: 'MIT', file: 'LICENSE', repo: 'jakesgordon/javascript-breakout' },
+    { slug: 'racer', name: 'Racer', desc: 'Old-school 3D road racer. Arrow keys to drive.', by: 'Jake Gordon', license: 'MIT', file: 'LICENSE', repo: 'jakesgordon/javascript-racer' },
+    { slug: 'blocks', name: 'Block Drop', desc: 'Falling-block puzzle. Clear lines before they stack up.', by: 'Jake Gordon', license: 'MIT', file: 'LICENSE', repo: 'jakesgordon/javascript-tetris' },
+    { slug: 'dino', name: 'Dino Run', desc: 'The offline dinosaur runner. Space to jump, down to duck.', by: 'The Chromium Authors (packaged by wayou)', license: 'BSD-3-Clause', file: 'LICENSE', repo: 'wayou/t-rex-runner' },
+    { slug: 'astray', name: 'Astray', desc: 'Roll a ball out of a 3D maze. Arrow keys.', by: 'wwwtyro', license: 'Public domain', file: 'License.md', repo: 'wwwtyro/Astray' },
+    { slug: 'floppy', name: 'Floppy Bird', desc: 'Tap or press Space to flap through the pipes.', by: 'nebez', license: 'Apache-2.0', file: 'LICENSE', repo: 'nebez/floppybird' }
+  ];
+
+  function card(g) {
+    var href = './games/' + g.slug + '/index.html';
+    var foot = g.best
+      ? '<span class="best">Best: <b>' + (parseInt(storeGet(g.best), 10) || 0).toLocaleString() + '</b></span>'
+      : g.note
+        ? '<span class="best">' + escapeHtml(g.note) + '</span>' + (g.guide ? '<span class="credit"><a href="' + g.guide + '">Encyclopedia</a></span>' : '')
+        : '<span class="credit">by ' + escapeHtml(g.by) + ' · <a href="./games/' + g.slug + '/' + g.file + '">' + escapeHtml(g.license) + '</a></span>';
+    return '<div class="card">' +
+      '<a class="play" href="' + href + '">' +
+        '<div class="art" style="background-image:url(\'./assets/thumbs/' + g.slug + '.jpg\')" role="img" aria-label=""></div>' +
+        '<div class="meta"><h3>' + escapeHtml(g.name) + '</h3><p>' + escapeHtml(g.desc) + '</p></div>' +
+      '</a>' +
+      '<div class="foot">' + foot + '</div>' +
+    '</div>';
+  }
+
+  function renderGames() {
+    document.getElementById('grid-originals').innerHTML = ORIGINALS.map(card).join('');
+    document.getElementById('grid-imported').innerHTML = IMPORTED.map(card).join('');
+  }
+  renderGames();
+
+  document.getElementById('credits').innerHTML = IMPORTED.map(function (g) {
+    return '<li><b>' + escapeHtml(g.name) + '</b> by ' + escapeHtml(g.by) + ' — <a href="./games/' + g.slug + '/' + g.file + '">' +
+      escapeHtml(g.license) + '</a> · github.com/' + escapeHtml(g.repo) + '</li>';
+  }).join('') + '<li><b>Snake</b>, <b>2048</b>, <b>Experimental</b> and everything else by Wyatt Jaggers (with some help from Claude)</li>';
+
+  // ======================================================================
+  // Lock
+  // ======================================================================
+  function lock() {
+    try { sessionStorage.removeItem('tvws.k'); } catch (e) {}
+    window.location.replace('./index.html');
+  }
+  document.getElementById('lock').addEventListener('click', lock);
+  window.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !e.repeat) lock();
+  });
+
+  // ======================================================================
+  // News
+  // ======================================================================
+  var SEEN_KEY = 'tvws.news.seen';
+  var articles = Array.isArray(window.TVWS_NEWS) ? window.TVWS_NEWS.filter(function (a) {
+    return a && a.id && a.title;
+  }) : [];
+  articles.sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
+
+  var seen = {};
+  try { seen = JSON.parse(storeGet(SEEN_KEY) || '{}') || {}; } catch (e) { seen = {}; }
+
+  // Tiny, safe formatter: escape first, then allow **bold**, *italic*, [text](url).
+  function inline(text) {
+    var s = escapeHtml(text);
+    s = s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    s = s.replace(/\*(.+?)\*/g, '<em>$1</em>');
+    s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (m, label, url) {
+      if (!/^(https?:\/\/|\.\/|\/|#)/i.test(url)) return label;
+      var external = /^https?:\/\//i.test(url);
+      return '<a href="' + url + '"' + (external ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' + label + '</a>';
+    });
+    return s;
+  }
+
+  function renderBody(body) {
+    var blocks = String(body || '').trim().split(/\n\s*\n/);
+    return blocks.map(function (block) {
+      var lines = block.split('\n').map(function (l) { return l.trim(); }).filter(Boolean);
+      var html = '', para = [], items = [];
+      function flushPara() { if (para.length) { html += '<p>' + para.map(inline).join('<br>') + '</p>'; para = []; } }
+      function flushList() { if (items.length) { html += '<ul>' + items.map(function (t) { return '<li>' + inline(t) + '</li>'; }).join('') + '</ul>'; items = []; } }
+      lines.forEach(function (l) {
+        if (/^- /.test(l)) { flushPara(); items.push(l.slice(2)); }
+        else { flushList(); para.push(l); }
+      });
+      flushPara(); flushList();
+      return html;
+    }).join('');
+  }
+
+  function plainExcerpt(body) {
+    var text = String(body || '').trim().split(/\n\s*\n/)[0] || '';
+    text = text.replace(/\*\*|\*/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/^- /gm, '').replace(/\s+/g, ' ').trim();
+    return text.length > 160 ? text.slice(0, 157) + '…' : text;
+  }
+
+  function formatDate(d) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(d))) return d ? String(d) : '';
+    return new Date(d + 'T00:00:00').toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+  }
+
+  function updateBadge() {
+    var badge = document.getElementById('news-badge');
+    var n = articles.filter(function (a) { return !seen[a.id]; }).length;
+    badge.textContent = n > 9 ? '9+' : String(n);
+    badge.hidden = n === 0;
+  }
+
+  function markRead(id) {
+    if (seen[id]) return;
+    seen[id] = 1;
+    storeSet(SEEN_KEY, JSON.stringify(seen));
+    updateBadge();
+  }
+
+  function renderList() {
+    var list = document.getElementById('news-list');
+    if (!articles.length) { list.innerHTML = '<p class="empty">No news yet.</p>'; return; }
+    list.innerHTML = articles.map(function (a) {
+      return '<a class="news-item" href="#news/' + encodeURIComponent(a.id) + '">' +
+        '<div class="date">' + escapeHtml(formatDate(a.date)) + '</div>' +
+        '<h2>' + escapeHtml(a.title) + (seen[a.id] ? '' : ' <span class="new-pill">NEW</span>') + '</h2>' +
+        '<p>' + escapeHtml(plainExcerpt(a.body)) + '</p>' +
+        '</a>';
+    }).join('');
+  }
+
+  // ======================================================================
+  // Settings
+  // ======================================================================
+  var controls = document.querySelectorAll('[data-setting]');
+  var volumeOut = document.getElementById('volume-out');
+
+  function renderSettings() {
+    var s = TVWS.settings.get();
+    for (var i = 0; i < controls.length; i++) {
+      var el = controls[i], key = el.getAttribute('data-setting');
+      if (el.type === 'checkbox') el.checked = !!s[key];
+      else el.value = s[key];
+    }
+    volumeOut.textContent = s.volume;
+    var rows = document.querySelectorAll('[data-needs="sound"]');
+    for (var j = 0; j < rows.length; j++) rows[j].classList.toggle('disabled', !s.sound);
+  }
+
+  for (var c = 0; c < controls.length; c++) {
+    controls[c].addEventListener(controls[c].type === 'range' ? 'input' : 'change', function (e) {
+      var el = e.target, key = el.getAttribute('data-setting');
+      var value = el.type === 'checkbox' ? el.checked : parseInt(el.value, 10);
+      TVWS.settings.set(key, value);
+      if (key === 'volume') volumeOut.textContent = value;
+      if (el.type !== 'range') TVWS.sfx('click');
+    });
+  }
+  // Preview the volume when you let go of the slider.
+  document.querySelector('[data-setting="volume"]').addEventListener('change', function () { TVWS.sfx('merge'); });
+
+  window.addEventListener('tvws:settings', renderSettings);
+
+  // Reset buttons need a second click within 3 seconds.
+  var RESETS = {
+    scores: function () { storeDel('tvws.snake.best'); storeDel('tvws.2048.best'); storeDel('tvws.2048.state'); renderGames(); },
+    settings: function () { TVWS.settings.reset(); }
+  };
+  var resetButtons = document.querySelectorAll('[data-reset]');
+  for (var r = 0; r < resetButtons.length; r++) {
+    resetButtons[r].addEventListener('click', function (e) {
+      var btn = e.currentTarget, what = btn.getAttribute('data-reset');
+      if (btn.classList.contains('armed')) {
+        clearTimeout(btn._t);
+        btn.classList.remove('armed');
+        RESETS[what]();
+        btn.textContent = 'Done';
+        TVWS.sfx('click');
+        setTimeout(function () { btn.textContent = 'Reset'; }, 1500);
+        return;
+      }
+      btn.classList.add('armed');
+      btn.textContent = 'Click again';
+      btn._t = setTimeout(function () { btn.classList.remove('armed'); btn.textContent = 'Reset'; }, 3000);
+    });
+  }
+
+  // ======================================================================
+  // Routing: #games, #news, #news/<id>, #settings
+  // ======================================================================
+  var views = {
+    games: document.getElementById('view-games'),
+    news: document.getElementById('view-news'),
+    article: document.getElementById('view-article'),
+    settings: document.getElementById('view-settings')
+  };
+  var tabs = {
+    games: document.getElementById('tab-games'),
+    news: document.getElementById('tab-news'),
+    settings: document.getElementById('tab-settings')
+  };
+
+  function show(name) {
+    for (var k in views) views[k].hidden = k !== name;
+    for (var t in tabs) tabs[t].removeAttribute('aria-current');
+    tabs[name === 'article' ? 'news' : name].setAttribute('aria-current', 'page');
+  }
+
+  function route() {
+    var hash = decodeURIComponent(window.location.hash.replace(/^#/, ''));
+    if (hash.indexOf('news/') === 0) {
+      var id = hash.slice(5);
+      var a = articles.filter(function (x) { return x.id === id; })[0];
+      if (!a) { window.location.replace('#news'); return; }
+      document.getElementById('article-date').textContent = formatDate(a.date);
+      document.getElementById('article-title').textContent = a.title;
+      document.getElementById('article-body').innerHTML = renderBody(a.body);
+      document.title = a.title + ' · Library';
+      show('article');
+      markRead(a.id);
+      window.scrollTo(0, 0);
+    } else if (hash === 'news') {
+      document.title = 'News · Library';
+      renderList();
+      show('news');
+    } else if (hash === 'settings') {
+      document.title = 'Settings · Library';
+      renderSettings();
+      show('settings');
+    } else {
+      document.title = 'Library';
+      show('games');
+    }
+  }
+
+  var tabLinks = document.querySelectorAll('.tab');
+  for (var tl = 0; tl < tabLinks.length; tl++) tabLinks[tl].addEventListener('click', function () { TVWS.sfx('click'); });
+
+  window.addEventListener('hashchange', route);
+  updateBadge();
+  route();
+})();
+</script>
+</body>
+</html>
