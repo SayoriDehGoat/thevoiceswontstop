@@ -10365,8 +10365,8 @@
     $('discord-note').textContent = !cfg.discord ? 'Discord shows nothing about the game.' : { on: 'Connected to Discord.', 'no-id': 'Not set up: this copy of the game has no Discord Application ID. See the README in the desktop folder.', 'bad-id': 'Discord doesn\'t recognise the Application ID in this copy of the game.' }[deskInfo.discord] || 'Discord isn\'t answering. The game keeps checking for it.';
     $('desk-version').textContent = deskInfo.version ? 'Experimental for Windows ' + deskInfo.version : '';
   }
+  if (desk || location.protocol === 'file:') ['btn-library', 'library'].forEach(function (i) { $(i).hidden = true; });      // no Library page outside the website
   if (desk) {
-    ['btn-library', 'library'].forEach(function (i) { $(i).hidden = true; });
     $('btn-exit').hidden = $('tab-desktop').hidden = false;
     $('browser-note').textContent = 'Worlds save by themselves on this PC. Settings, Saves has backups.';
     $('btn-exit').addEventListener('click', function () { desk.quit(); });

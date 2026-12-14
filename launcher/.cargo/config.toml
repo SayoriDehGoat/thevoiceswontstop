@@ -1,0 +1,7 @@
+# Build output goes outside the site folder: Cloudflare Pages uploads everything in here.
+[build]
+target-dir = "../../experimental-launcher"
+
+# No Visual C++ runtime needed on the player's PC.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]

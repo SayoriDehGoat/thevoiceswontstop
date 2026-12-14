@@ -41,6 +41,10 @@
 /og-image.png
   Cache-Control: public, max-age=86400
 
+# The launcher asks for this at every start. The files next to it never change once they are out.
+/launcher/manifest.json
+  Cache-Control: no-cache
+
 # Shared code: always check for a newer version.
 /js/*
   Cache-Control: no-cache

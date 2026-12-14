@@ -150,8 +150,8 @@ html.pad .padfocus { outline: 3px solid #ffd84a !important; outline-offset: 1px;
   </div>
   <nav>
     <a href="./sandbox-encyclopedia.txt" download>Download as text</a>
-    <a href="../index.html">Play</a>
-    <a href="../../../hub.html">Library</a>
+    <a id="play" href="../index.html">Play</a>
+    <a id="library" href="../../../hub.html">Library</a>
   </nav>
 </header>
 <div class="hero" id="top"><div>
@@ -612,6 +612,21 @@ html.pad .padfocus { outline: 3px solid #ffd84a !important; outline-offset: 1px;
 })();
 </script>
 <script src="../gamepad.js"></script>
-<script>Pad.page();</script>
+<script>
+Pad.page();
+// The Library page only exists on the website. In a desktop app the button opens the site in the browser;
+// in a local or offline copy it goes back to the game.
+(function () {
+  var lib = document.getElementById('library'), play = document.getElementById('play'), host = location.hostname;
+  var app = location.protocol === 'app:' || !!window.desktop || /\bElectron\//.test(navigator.userAgent);
+  if (app) {
+    lib.href = 'https://thevoiceswontstop.dev/'; lib.target = '_blank'; lib.rel = 'noopener';
+    if (window.opener) play.addEventListener('click', function (e) { e.preventDefault(); window.close(); });      // the game is already open in the other window
+  } else if (location.protocol !== 'https:' || host === 'localhost' || host === '127.0.0.1') {
+    lib.href = '../index.html'; lib.textContent = 'Back to game';
+    play.style.display = 'none';
+  }
+})();
+</script>
 </body>
 </html>

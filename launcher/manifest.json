@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "latest_version": "1.0.0",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "title": "First desktop release",
+      "date": "2026-12-13",
+      "entrypoint": "Experimental.exe",
+      "urls": [
+        "files/1.0.0/experimental-1.0.0.zip.001",
+        "files/1.0.0/experimental-1.0.0.zip.002",
+        "files/1.0.0/experimental-1.0.0.zip.003",
+        "files/1.0.0/experimental-1.0.0.zip.004",
+        "files/1.0.0/experimental-1.0.0.zip.005",
+        "files/1.0.0/experimental-1.0.0.zip.006",
+        "files/1.0.0/experimental-1.0.0.zip.007",
+        "files/1.0.0/experimental-1.0.0.zip.008"
+      ],
+      "size": 158535082,
+      "sha256": "eb1ebe4d6dda33505323e736d7a75ecda696128afdff5a1a26361f77ec978a43",
+      "notes": [
+        "Experimental now runs as a Windows app, with its own window and fullscreen on F11.",
+        "Full controller support: menus, aiming, building and an on-screen keyboard.",
+        "Ten-Tails Ultimate: with all six orbs, press V to fire them as one blast.",
+        "Optic Staff: 1.5x damage, and each shot now costs 5 mana.",
+        "Automatic world backups, with restore in Settings.",
+        "Discord Rich Presence, with an off switch in Settings."
+      ]
+    }
+  ]
+}

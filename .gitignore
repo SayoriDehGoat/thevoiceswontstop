@@ -1,0 +1,5 @@
+# Release downloads: too big for git. Keep them on disk, every Cloudflare deploy uploads them from here.
+/launcher/files/
+
+# Cloudflare's local cache
+.wrangler/

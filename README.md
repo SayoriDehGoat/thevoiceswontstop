@@ -334,6 +334,11 @@ it applies `_headers` like Cloudflare does, disables caching, and runs the multi
 for Windows includes; the certificate is kept in your user folder, `~/.tvws-devcert`, never in the site;
 each device shows a certificate warning the first time). The 404 page only works on Cloudflare.
 
+## Experimental Launcher (launcher/)
+
+A small native Rust launcher: installs, updates, repairs and starts the Windows game. The site serves its version
+list and downloads (`launcher/manifest.json`, `launcher/files/`). See `launcher/README.md`.
+
 ## Deploy to Cloudflare Pages
 
 Multiplayer needs a Pages Function plus a Durable Object, and the dashboard's drag-and-drop upload doesn't
@@ -361,7 +366,7 @@ npx wrangler pages deploy
 `wrangler.toml` in the site folder names the project, uploads this folder, and binds `ROOMS` to `RoomHub`
 in `tvws-rooms`. No dashboard clicks are needed. With that file present, Wrangler manages the project's
 bindings, so the dashboard shows them read-only. `_routes.json` and `functions/_middleware.js` keep
-`functions/`, `worker/`, `tools/`, `desktop/` and `wrangler.toml` from being served as public files; normal pages
+`functions/`, `worker/`, `tools/`, `desktop/`, the launcher's source and `wrangler.toml` from being served as public files; normal pages
 don't run any Function.
 
 First deploy only: if the Pages project doesn't exist yet, Wrangler offers to create it. Then Project →

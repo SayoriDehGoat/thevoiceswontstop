@@ -3,179 +3,138 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#000000">
-<title>thevoiceswontstop</title>
-<meta name="description" content="they won't stop.">
+<meta name="theme-color" content="#0b0b0f">
+<title>thevoiceswontstop.dev — SayoriDehGoat</title>
+<meta name="description" content="Experimental is a 2D sandbox game to dig, build and fight bosses in, alone or with up to three friends. Play it in the browser or on Windows.">
 
 <link rel="icon" href="./favicon.ico" sizes="32x32">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 
-<!-- Link previews (Discord, iMessage, etc.). These must be absolute URLs. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="thevoiceswontstop">
-<meta property="og:title" content="thevoiceswontstop">
-<meta property="og:description" content="they won't stop.">
+<meta property="og:title" content="thevoiceswontstop.dev — SayoriDehGoat">
+<meta property="og:description" content="Experimental is a 2D sandbox game to dig, build and fight bosses in, alone or with up to three friends. Play it in the browser or on Windows.">
 <meta property="og:url" content="https://thevoiceswontstop.dev/">
 <meta property="og:image" content="https://thevoiceswontstop.dev/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="thevoiceswontstop, in glitched white letters on black">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="thevoiceswontstop">
-<meta name="twitter:description" content="they won't stop.">
+<meta name="twitter:title" content="thevoiceswontstop.dev — SayoriDehGoat">
+<meta name="twitter:description" content="Experimental is a 2D sandbox game to dig, build and fight bosses in, alone or with up to three friends. Play it in the browser or on Windows.">
 <meta name="twitter:image" content="https://thevoiceswontstop.dev/og-image.png">
 
-<style>
-  *, *::before, *::after { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; background: #000000; overflow: hidden; }
-  body {
-    display: grid;
-    place-items: center;
-    min-height: 100vh;
-    min-height: 100dvh;
-    -webkit-tap-highlight-color: transparent;
-    -webkit-user-select: none;
-    user-select: none;
-    touch-action: none;
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  }
-  .face {
-    display: block;
-    width: min(64vmin, 560px);
-    height: auto;
-    max-height: 80vh;
-    max-height: 80dvh;
-    object-fit: contain;
-    pointer-events: none;
-    -webkit-user-drag: none;
-    opacity: 0;
-    transition: opacity 1.2s ease, transform 0.6s ease, filter 0.6s ease;
-  }
-  .face.ready { opacity: 1; }
-  body.unlocking .face { transform: scale(1.08); filter: brightness(1.6); }
-  .credit {
-    position: fixed;
-    right: max(14px, env(safe-area-inset-right));
-    bottom: max(12px, env(safe-area-inset-bottom));
-    max-width: calc(100vw - 28px);
-    margin: 0;
-    font-size: 12px;
-    line-height: 1.4;
-    letter-spacing: 0.02em;
-    color: #3b3b3b;
-    text-align: right;
-  }
-  .veil {
-    position: fixed;
-    inset: 0;
-    background: #000000;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.6s ease;
-  }
-  .veil.on { opacity: 1; }
-  @media (prefers-reduced-motion: reduce) {
-    .face, .veil { transition: none; }
-  }
-</style>
+<link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-<img class="face" id="face" src="./assets/scary-face-nexbot.webp" alt="" decoding="async" draggable="false">
-<p class="credit">Proudly owned and made by Wyatt Jaggers (With some help from Claude)</p>
-<div class="veil" id="veil" aria-hidden="true"></div>
 
-<script>
-(function () {
-  'use strict';
+<header class="top">
+  <a class="brand" href="./"><span class="dot" aria-hidden="true"></span>thevoiceswontstop.dev</a>
+  <nav aria-label="Primary">
+    <a href="#games">Games</a>
+    <a href="#media">Media</a>
+    <a href="#links">Links</a>
+    <a href="#credits">Credits</a>
+  </nav>
+</header>
 
-  var SEQ = ['arrowup', 'arrowup', 'arrowdown', 'arrowdown',
-             'arrowleft', 'arrowright', 'arrowleft', 'arrowright', 'b', 'a'];
-  var MODIFIERS = { shift: 1, control: 1, alt: 1, meta: 1, altgraph: 1, capslock: 1, os: 1, fn: 1, hyper: 1, super: 1 };
-  var LEGACY = { up: 'arrowup', down: 'arrowdown', left: 'arrowleft', right: 'arrowright' };
-  var IDLE_RESET_MS = 3000;
+<main>
+  <section class="hero" aria-labelledby="game-title">
+    <button id="preview-cycle" class="stage" type="button" aria-label="Show the next picture">
+      <img id="preview-img" src="./assets/showcase/exp-tentails.png" width="960" height="420" alt="The full-size Ten-Tails charging a Tailed Beast Bomb at a row of zombies" fetchpriority="high">
+    </button>
 
-  var face = document.getElementById('face');
-  var veil = document.getElementById('veil');
-  var buffer = [], lastKeyAt = 0, unlocked = false;
+    <div class="pitch">
+      <div>
+        <h1 id="game-title"><span class="sr">Experimental</span><svg viewBox="0 0 47 5" aria-hidden="true" shape-rendering="crispEdges"><path d="M0 0h3v1h-3zM0 1h1v1h-1zM0 2h2v1h-2zM0 3h1v1h-1zM0 4h3v1h-3zM4 0h1v1h-1zM6 0h1v1h-1zM4 1h1v1h-1zM6 1h1v1h-1zM5 2h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 0h2v1h-2zM8 1h1v1h-1zM10 1h1v1h-1zM8 2h2v1h-2zM8 3h1v1h-1zM8 4h1v1h-1zM12 0h3v1h-3zM12 1h1v1h-1zM12 2h2v1h-2zM12 3h1v1h-1zM12 4h3v1h-3zM16 0h2v1h-2zM16 1h1v1h-1zM18 1h1v1h-1zM16 2h2v1h-2zM16 3h1v1h-1zM18 3h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM20 0h3v1h-3zM21 1h1v1h-1zM21 2h1v1h-1zM21 3h1v1h-1zM20 4h3v1h-3zM24 0h1v1h-1zM26 0h1v1h-1zM24 1h3v1h-3zM24 2h3v1h-3zM24 3h1v1h-1zM26 3h1v1h-1zM24 4h1v1h-1zM26 4h1v1h-1zM28 0h3v1h-3zM28 1h1v1h-1zM28 2h2v1h-2zM28 3h1v1h-1zM28 4h3v1h-3zM32 0h2v1h-2zM32 1h1v1h-1zM34 1h1v1h-1zM32 2h1v1h-1zM34 2h1v1h-1zM32 3h1v1h-1zM34 3h1v1h-1zM32 4h1v1h-1zM34 4h1v1h-1zM36 0h3v1h-3zM37 1h1v1h-1zM37 2h1v1h-1zM37 3h1v1h-1zM37 4h1v1h-1zM41 0h1v1h-1zM40 1h1v1h-1zM42 1h1v1h-1zM40 2h3v1h-3zM40 3h1v1h-1zM42 3h1v1h-1zM40 4h1v1h-1zM42 4h1v1h-1zM44 0h1v1h-1zM44 1h1v1h-1zM44 2h1v1h-1zM44 3h1v1h-1zM44 4h3v1h-3z"/></svg></h1>
+        <p>A 2D sandbox to dig, build and fight bosses in, alone or with up to three friends by room code. Your worlds save by themselves.</p>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="/games/sandbox/">Play in browser</a>
+        <button id="open-launcher" class="btn" type="button">Get it for Windows</button>
+        <a class="plain" href="/games/sandbox/encyclopedia/index.html">Read the Encyclopedia</a>
+      </div>
+    </div>
 
-  // Tab title changes while the tab is in the background.
-  var REAL_TITLE = document.title;
-  var AWAY_TITLE = 'the voices won’t stop…';
-  document.addEventListener('visibilitychange', function () {
-    document.title = document.hidden ? AWAY_TITLE : REAL_TITLE;
-  });
+    <div class="thumbs" role="group" aria-label="Pictures from the game">
+      <button type="button" class="thumb" data-src="./assets/showcase/exp-tentails.png" data-alt="The full-size Ten-Tails charging a Tailed Beast Bomb at a row of zombies" aria-pressed="true">
+        <img src="./assets/showcase/exp-tentails.png" alt="" width="160" height="70" loading="lazy" decoding="async"><span>The Ten-Tails</span>
+      </button>
+      <button type="button" class="thumb" data-src="./assets/showcase/exp-duo.png" data-alt="The boss fight against Juubidara and Juubito under a ringed moon" aria-pressed="false">
+        <img src="./assets/showcase/exp-duo.png" alt="" width="160" height="70" loading="lazy" decoding="async"><span>Juubidara &amp; Juubito</span>
+      </button>
+      <button type="button" class="thumb" data-src="./assets/showcase/exp-sukuna.png" data-alt="Sukuna in front of his shrine while red slashes cross the arena" aria-pressed="false">
+        <img src="./assets/showcase/exp-sukuna.png" alt="" width="160" height="70" loading="lazy" decoding="async"><span>Heian-Era Sukuna</span>
+      </button>
+      <button type="button" class="thumb" data-src="./assets/showcase/exp-moon.png" data-alt="A rocket standing on the Moon" aria-pressed="false">
+        <img src="./assets/showcase/exp-moon.png" alt="" width="160" height="70" loading="lazy" decoding="async"><span>The Moon</span>
+      </button>
+      <button type="button" class="thumb" data-src="./assets/showcase/exp-world.png" data-alt="A complete generated world seen from far away, with caves, a tower and a dungeon" aria-pressed="false">
+        <img src="./assets/showcase/exp-world.png" alt="" width="160" height="70" loading="lazy" decoding="async"><span>A whole world</span>
+      </button>
+    </div>
+  </section>
 
-  // Fade the image in once loaded; hide it quietly if it's missing.
-  function showFace() { face.classList.add('ready'); }
-  if (face.complete && face.naturalWidth) showFace();
-  else {
-    face.addEventListener('load', showFace);
-    face.addEventListener('error', function () { face.style.display = 'none'; });
-  }
+  <section class="row" id="games" aria-labelledby="games-heading">
+    <h2 id="games-heading">More games</h2>
+    <div>
+      <p>Twelve small ones to play in the browser, from Snake and 2048 to a 3D road racer and a text adventure.</p>
+      <p><a class="go" href="./hub.html" data-open-hub>Open the Classic Library</a></p>
+    </div>
+  </section>
 
-  // Rolling buffer of the last 10 inputs: a wrong key just pushes old keys
-  // out, so overlapping attempts still work. A long pause clears it.
-  function feed(key) {
-    if (unlocked) return;
-    var now = Date.now();
-    if (now - lastKeyAt > IDLE_RESET_MS) buffer.length = 0;
-    lastKeyAt = now;
+  <section class="row" id="media" aria-labelledby="media-heading">
+    <h2 id="media-heading">Media</h2>
+    <div>
+      <p>Devlogs, boss runs and Roblox Luau systems on YouTube.</p>
+      <p><a class="go" href="https://www.youtube.com/@SayGOTDwastaken" target="_blank" rel="noopener noreferrer">@SayGOTDwastaken</a></p>
+    </div>
+  </section>
 
-    buffer.push(key);
-    if (buffer.length > SEQ.length) buffer.shift();
-    if (buffer.length !== SEQ.length) return;
-    for (var i = 0; i < SEQ.length; i++) if (buffer[i] !== SEQ[i]) return;
-    unlock();
-  }
+  <section class="row" id="links" aria-labelledby="links-heading">
+    <h2 id="links-heading">Links</h2>
+    <ul>
+      <li><a class="go" href="https://github.com/SayoriDehGoat" target="_blank" rel="noopener noreferrer">SayoriDehGoat on GitHub</a></li>
+      <li><a class="go" href="https://github.com/SayoriDehGoat/thevoiceswontstop" target="_blank" rel="noopener noreferrer">Source code of this site</a></li>
+      <li><a class="go" href="/launcher/manifest.json">Version manifest for the launcher</a></li>
+      <li><a class="go" href="/api/room?probe=1">Multiplayer relay status</a></li>
+    </ul>
+  </section>
 
-  function unlock() {
-    unlocked = true;
-    buffer.length = 0;
-    try { sessionStorage.setItem('tvws.k', '1'); } catch (e) { /* storage blocked: hub still opens */ }
-    document.body.classList.add('unlocking');
-    veil.classList.add('on');
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    setTimeout(function () { window.location.href = './hub.html'; }, reduce ? 0 : 650);
-  }
+  <section class="row" id="credits" aria-labelledby="credits-heading">
+    <h2 id="credits-heading">Credits</h2>
+    <div>
+      <p>Made by SayoriDehGoat (Wyatt Jaggers): web and native games, Roblox systems and Discord bots.</p>
+      <p class="soft">Written in Rust (eframe), JavaScript on HTML5 Canvas, Python, Luau and Cloudflare Workers.</p>
+    </div>
+  </section>
+</main>
 
-  window.addEventListener('keydown', function (e) {
-    if (e.repeat || e.isComposing) return;
-    var key = String(e.key || '').toLowerCase();
-    key = LEGACY[key] || key;
-    if (MODIFIERS[key]) return;                    // bare modifier presses are ignored
-    if (e.ctrlKey || e.metaKey || e.altKey) return; // shortcuts are not part of the code
-    if (key.indexOf('arrow') === 0) e.preventDefault();
-    feed(key);                                     // Shift+B / Shift+A still count
-  });
+<footer>thevoiceswontstop.dev</footer>
 
-  // Touch: swipe for arrows, tap left half = B, tap right half = A.
-  var tx = 0, ty = 0, tt = 0;
-  window.addEventListener('touchstart', function (e) {
-    var t = e.changedTouches[0];
-    tx = t.clientX; ty = t.clientY; tt = Date.now();
-  }, { passive: true });
-  window.addEventListener('touchend', function (e) {
-    var t = e.changedTouches[0];
-    var dx = t.clientX - tx, dy = t.clientY - ty;
-    var ax = Math.abs(dx), ay = Math.abs(dy);
-    if (Math.max(ax, ay) >= 30) {
-      feed(ax > ay ? (dx > 0 ? 'arrowright' : 'arrowleft') : (dy > 0 ? 'arrowdown' : 'arrowup'));
-    } else if (Date.now() - tt < 400) {
-      feed(t.clientX < window.innerWidth / 2 ? 'b' : 'a');
-    }
-  }, { passive: true });
+<dialog id="launcher-modal" aria-labelledby="modal-title">
+  <div class="sheet-head">
+    <h2 id="modal-title">Experimental for Windows</h2>
+    <button id="close-launcher" class="close" type="button" aria-label="Close">&times;</button>
+  </div>
+  <p id="m-title" class="version">Looking up the newest version</p>
+  <ul id="m-notes"></ul>
 
-  // Back/forward cache restore: reset to the normal state.
-  window.addEventListener('pageshow', function (e) {
-    if (!e.persisted) return;
-    unlocked = false;
-    buffer.length = 0;
-    document.title = REAL_TITLE;
-    document.body.classList.remove('unlocking');
-    veil.classList.remove('on');
-  });
-})();
-</script>
+  <button id="get" class="btn primary wide" type="button" disabled>Download</button>
+  <p id="get-status" class="soft" role="status">Unzip it anywhere and start <b id="m-entry">Experimental.exe</b>. Windows may warn you the first time, because the program isn't signed.</p>
+
+  <details>
+    <summary>Check the file yourself</summary>
+    <p class="soft">SHA-256 of the whole zip:</p>
+    <p class="hash"><code id="m-sha"></code><button id="copy-sha" class="btn small" type="button">Copy</button></p>
+    <div id="m-split" hidden>
+      <p class="soft">The zip is stored in parts. The button above joins them for you.</p>
+      <ol id="m-parts"></ol>
+    </div>
+  </details>
+</dialog>
+
+<script src="./js/home.js"></script>
 </body>
 </html>

@@ -1,5 +1,6 @@
 {
   "version": 1,
-  "include": ["/api/*", "/functions/*", "/worker/*", "/tools/*", "/desktop/*", "/wrangler.toml"],
+  "include": ["/api/*", "/functions/*", "/worker/*", "/tools/*", "/desktop/*", "/docs/*", "/rust-core/*", "/CLAUDE.md",
+    "/launcher/src/*", "/launcher/tests/*", "/launcher/assets/*", "/launcher/.cargo/*", "/launcher/Cargo.toml", "/launcher/Cargo.lock", "/launcher/build.rs", "/launcher/make_release.py", "/launcher/README.md", "/wrangler.toml"],
   "exclude": []
 }
